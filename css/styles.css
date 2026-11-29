@@ -327,7 +327,7 @@ main { padding-top: var(--nav-h); }
 .principles .cell, .steps .cell { min-height: 260px; }
 
 /* --- 04 Rendimiento --- */
-.perf { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.perf { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .stat-num { margin: 26px 0 0; font: 600 clamp(56px, 6vw, 88px)/1 var(--f-display); letter-spacing: -.045em; color: var(--ink-strong); }
 .stat-num small { font-size: .32em; letter-spacing: 0; margin-left: 6px; color: var(--accent); }
 .chart { grid-column: 1 / -1; }
@@ -335,10 +335,14 @@ main { padding-top: var(--nav-h); }
 .bars li { display: grid; grid-template-columns: 80px 1fr 56px; align-items: center; gap: 16px; }
 .bars li .hud { color: var(--faint); }
 .bars i { display: block; height: 10px; background: var(--line-strong); width: 0; transition: width 1.2s cubic-bezier(.2,.7,.2,1); }
-.chart.is-in .bars i { width: calc(var(--v) / 657 * 100%); }
+.chart.is-in .bars i { width: calc(var(--v) / var(--max, 657) * 100%); }
+.bars-wide li { grid-template-columns: 200px 1fr 56px; }
+.perf-more { margin-top: 28px; }
+.facts .cell h3 { margin-top: 18px; }
 .bars li:nth-child(2) i { transition-delay: .1s; }
 .bars li:nth-child(3) i { transition-delay: .2s; }
 .bars li:nth-child(4) i { transition-delay: .3s; }
+.bars li:nth-child(n+5) i { transition-delay: .4s; }
 .bars .is-now i { background: var(--accent); box-shadow: 0 0 16px var(--accent-dim); }
 .bars b { font: 500 13px/1 var(--f-mono); color: var(--muted); text-align: right; }
 .bars .is-now b { color: var(--accent); }
