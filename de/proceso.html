@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="de" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Die Entstehung · Bassline</title>
+  <meta name="description" content="Wie Bassline entsteht, Schritt für Schritt und mit Datum: von der ersten Codezeile bis zur Beta.">
+  <meta name="theme-color" content="#131321">
+  <link rel="icon" type="image/png" href="../img/favicon.png">
+  <script src="../js/idioma.js"></script>
+  <link rel="preload" href="../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#cimientos">Zum Inhalt springen</a>
+
+  <header class="nav">
+    <a class="nav-logo" href="index.html" aria-label="Bassline, Startseite">
+      <img src="../img/bassline-icon.svg" alt="" width="26" height="26">
+    </a>
+    <nav class="nav-links" aria-label="Abschnitte">
+      <a href="index.html">Start</a>
+      <a href="index.html#escenas">Szenen</a>
+      <a href="index.html#como-funciona">So funktioniert’s</a>
+      <a href="rendimiento.html">Leistung</a>
+      <a href="proceso.html" class="is-current" aria-current="page">Entstehung</a>
+      <a href="privacidad.html">Datenschutz</a>
+    </nav>
+    <div class="nav-end">
+      <details class="lang">
+        <summary aria-label="Sprache"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M1.8 8h12.4M8 1.8c2 2 2 10.4 0 12.4M8 1.8c-2 2-2 10.4 0 12.4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="lang-code">DE</span></summary>
+        <ul translate="no">
+          <li><a data-lang="es" href="../proceso.html" hreflang="es" lang="es">Español</a></li>
+          <li><a data-lang="en" href="../en/proceso.html" hreflang="en" lang="en">English</a></li>
+          <li><a data-lang="fr" href="../fr/proceso.html" hreflang="fr" lang="fr">Français</a></li>
+          <li><a data-lang="de" href="../de/proceso.html" hreflang="de" lang="de" aria-current="true">Deutsch</a></li>
+          <li><a data-lang="pt" href="../pt/proceso.html" hreflang="pt" lang="pt">Português</a></li>
+          <li><a data-lang="it" href="../it/proceso.html" hreflang="it" lang="it">Italiano</a></li>
+        </ul>
+      </details>
+      <span class="nav-version">v0.1.0</span>
+      <a class="nav-cta" href="descargar.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg> Download</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- CABECERA -->
+    <section id="proceso" class="page-hero" data-choreo data-title="Entstehung">
+      <div class="sec-bar hud"><span>Entstehung / So wird gebaut</span><span class="sec-bar-r">Aus der Änderungshistorie</span></div>
+      <div class="sec-pad">
+        <h1 class="h1" data-reveal>So <span class="serif">entsteht</span> Bassline.</h1>
+        <p class="lead" data-reveal>Jeder Schritt mit Datum. Ohne Show: Das ist die echte Geschichte des Projekts, erzählt anhand der Änderungen, die in den Code geflossen sind.</p>
+        <p class="hud page-meta" data-reveal>Zuletzt aktualisiert · 28. Nov. 2026</p>
+      </div>
+      <div class="grid facts">
+        <div class="cell" data-reveal>
+          <span class="hud faint">Änderungen</span>
+          <p class="fact-num"><span data-count="16">16</span></p>
+          <p>Commits vom ersten bis heute.</p>
+        </div>
+        <div class="cell" data-reveal>
+          <span class="hud faint">Vom ersten bis zum letzten Commit</span>
+          <p class="fact-num"><span data-count="14">14</span><small>Tage</small></p>
+          <p>Vom 15. bis 28. November 2026.</p>
+        </div>
+        <div class="cell" data-reveal>
+          <span class="hud faint">Szenen</span>
+          <p class="fact-num"><span data-count="18">18</span></p>
+          <p>Audioreaktive Shader, in Echtzeit.</p>
+        </div>
+        <div class="cell" data-reveal>
+          <span class="hud faint">Speicher</span>
+          <p class="fact-num">−<span data-count="89">89</span><small>%</small></p>
+          <p>Von 657 MB auf 70 MB RAM, bei 1,5 % CPU.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LINEA DE TIEMPO -->
+    <div class="tl-wrap">
+      <div class="tl-rail" aria-hidden="true"></div>
+      <div class="tl-fill" aria-hidden="true"></div>
+
+      <section id="cimientos" class="sec" data-choreo data-title="Fundament">
+        <div class="sec-bar hud"><span>01 / Fundament</span><span class="sec-bar-r">15. Nov. 2026</span></div>
+        <ol class="tl-list">
+          <li class="tl-item" data-reveal>
+            <time class="tl-date hud" datetime="2026-11-15T19:39">15. Nov. · 19:39</time>
+            <span class="tl-node" aria-hidden="true"></span>
+            <div class="tl-body">
+              <span class="hud">Projekt</span>
+              <h3>Die erste Codezeile</h3>
+              <p>Das Repository startet: eine Desktop-App in Rust, die auf der Grafikkarte zeichnet und das Systemaudio hört.</p>
+            </div>
+          </li>
+          <li class="tl-item" data-reveal>
+            <time class="tl-date hud" datetime="2026-11-15T19:40">15. Nov. · 19:40</time>
+            <span class="tl-node" aria-hidden="true"></span>
+            <div class="tl-body">
+              <span class="hud">App</span>
+              <h3>Infobereich, Mini-Fenster und Autostart</h3>
+              <p>Bassline lebt im Infobereich, hat ein kleines Fenster für den Alltag, kann mit dem Rechner starten und öffnet sich nie doppelt.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="diseno" class="sec" data-choreo data-title="Design">
+        <div class="sec-bar hud"><span>02 / Design</span><span class="sec-bar-r">17. Nov. 2026</span></div>
+        <ol class="tl-list">
+          <li class="tl-item" data-reveal>
+            <time class="tl-date hud" datetime="2026-11-17T07:25">17. Nov. · 07:25</time>
+            <span class="tl-node" aria-hidden="true"></span>
+            <div class="tl-body">
+              <span class="hud">Design</span>
+              <h3>Komplett neu in Türkis</h3>
+              <p>Eine neue dunkle Palette mit einem einzigen türkisfarbenen Akzent, ein Anpassen-Bildschirm und Regler für Helligkeit und Tempo jeder Szene.</p>
+            </div>
+          </li>
+          <li class="tl-item" data-reveal>
+            <time class="tl-date hud" datetime="2026-11-17T07:33">17. Nov. · 07:33</time>
+            <span class="tl-node" aria-hidden="true"></span>
+            <div class="tl-body">
+              <span class="hud">Szenen</span>
+              <h3>Jede Szene in deiner Farbe</h3>
+              <p>Selektives Umfärben aller Szenen und ihrer Vorschaubilder: Der Akzent, den du wählst, bestimmt den ganzen Desktop.</p>
+            </div>
+          </li>
+          <li class="tl-item" data-reveal>
+            <time class="tl-date hud" datetime="2026-11-17T07:34">17. Nov. · 07:34</time>
+            <span class="tl-node" aria-hidden="true"></span>
+            <div class="tl-body">
+              <span class="hud">App</span>
+              <h3>Anpassen, ohne Überlappung</h3>
+              <p>Der Inhalt von Anpassen scrollt jetzt und verdeckt die Buttons unten nicht mehr. Kleine Details, die man merkt.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="escenas-nuevas" class="sec" data-choreo data-title="Szenen">
+        <div class="sec-bar hud"><span>03 / Szenen</span><span class="sec-bar-r">17. – 18. Nov. 2026</span></div>
+        <ol class="tl-list">
+          <li class="tl-item" data-reveal>
+            <time class="tl-date hud" datetime="2026-11-17T19:38">17. Nov. · 19:38</time>
+            <span class="tl-node" aria-hidden="true"></span>
+            <div class="tl-body">
+              <span class="hud">Neue Szene</span>
+              <h3>„Läuft gerade“ und Neon Horizon</h3>
+              <p>Die App zeigt, welcher Song läuft, Waves und Grid werden OLED-schwarz, und Neon Horizon kommt dazu: Neonbalken über einem Gitter in Perspektive.</p>
+              <img src="../img/escenas/neon-horizon.jpg" alt="Szene Neon Horizon" loading="lazy" width="320" height="180">
+            </div>
+          </li>
+          <li class="tl-item" data-reveal>
+            <time class="tl-date hud" datetime="2026-11-18T07:19">18. Nov. · 07:19</time>
+            <span class="tl-node" aria-hidden="true"></span>
+            <div class="tl-body">
+              <span class="hud">Neue Szene</span>
+              <h3>Silver Flow</h3>
+              <p>Satinierte Silberrippen, die diagonal fließen, mit anpassbarer Farbe und Live-Vorschau.</p>
+              <img src="../img/escenas/silver-flow.jpg" alt="Szene Silver Flow" loading="lazy" width="320" height="180">
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="ligereza" class="sec" data-choreo data-title="Leichtigkeit">
+        <div class="sec-bar hud"><span>04 / Leichtigkeit</span><span class="sec-bar-r">18. – 20. Nov. 2026</span></div>
+        <ol class="tl-list">
+          <li class="tl-item" data-reveal>
+            <time class="tl-date hud" datetime="2026-11-18T07:59">18. Nov. · 07:59</time>
+            <span class="tl-node" aria-hidden="true"></span>
+            <div class="tl-body">
+              <span class="hud">Leistung</span>
+              <h3>Weniger Speicher, erste Runde</h3>
+              <p>Shader werden nur kompiliert, wenn sie gebraucht werden, und Vorschaubilder werden freigegeben, sobald sie nicht mehr zu sehen sind.</p>
+            </div>
+          </li>
+          <li class="tl-item" data-reveal>
+            <time class="tl-date hud" datetime="2026-11-18T08:04">18. Nov. · 08:04</time>
+            <span class="tl-node" aria-hidden="true"></span>
+            <div class="tl-body">
+              <span class="hud">Installer</span>
+              <h3>Symbol, Logos und Installer</h3>
+              <p>Bassline bekommt ein eigenes Gesicht und einen MSI-Installer für Windows.</p>
+            </div>
+          </li>
+          <li class="tl-item" data-reveal>
+            <time class="tl-date hud" datetime="2026-11-19T19:49">19. Nov. · 19:49</time>
+            <span class="tl-node" aria-hidden="true"></span>
+            <div class="tl-body">
+              <span class="hud">Design</span>
+              <h3>Flüssiges Glas in der Navigation</h3>
+              <p>Die Navigationsspalte der App wird zu Glas, ebenfalls auf der Grafikkarte gezeichnet.</p>
+            </div>
+          </li>
+          <li class="tl-item" data-reveal>
+            <time class="tl-date hud" datetime="2026-11-20T07:55">20. Nov. · 07:55</time>
+            <span class="tl-node" aria-hidden="true"></span>
+            <div class="tl-body">
+              <span class="hud">Szenen</span>
+              <h3>Silver Flow, viel reaktiver</h3>
+              <p>Sie reagiert jetzt getrennt auf Kick, Bässe, Mitten und Höhen.</p>
+            </div>
+          </li>
+          <li class="tl-item" data-reveal>
+            <time class="tl-date hud" datetime="2026-11-20T14:06">20. Nov. · 14:06</time>
+            <span class="tl-node" aria-hidden="true"></span>
+            <div class="tl-body">
+              <span class="hud">Leistung</span>
+              <h3>Ein Viertel des RAMs und eine einzige ausführbare Datei</h3>
+              <p>Panel und Hintergrund verschmelzen zu einer einzigen <code>.exe</code>, und der Speicher im Leerlauf sinkt von 657 MB auf 157 MB. Nebenbei fliegt das falsche „Pro“ raus.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="mas-escenas" class="sec" data-choreo data-title="Mehr Szenen">
+        <div class="sec-bar hud"><span>05 / Mehr Szenen</span><span class="sec-bar-r">22. – 28. Nov. 2026</span></div>
+        <ol class="tl-list">
+          <li class="tl-item" data-reveal>
+            <time class="tl-date hud" datetime="2026-11-22T12:26">22. Nov. · 12:26</time>
+            <span class="tl-node" aria-hidden="true"></span>
+            <div class="tl-body">
+              <span class="hud">Neue Szenen</span>
+              <h3>Wallpaper 1 und Wallpaper 2</h3>
+              <p>Die Kategorie Skulpturen startet: eine Kugel aus Tausenden Stacheln, die mit dem Bass wachsen, und eine Würfellandschaft, die die Kamera langsam überfliegt.</p>
+              <img src="../img/escenas/wallpaper-1.jpg" alt="Szene Wallpaper 1" loading="lazy" width="320" height="180">
+            </div>
+          </li>
+          <li class="tl-item" data-reveal>
+            <time class="tl-date hud" datetime="2026-11-22T12:27">22. Nov. · 12:27</time>
+            <span class="tl-node" aria-hidden="true"></span>
+            <div class="tl-body">
+              <span class="hud">Web</span>
+              <h3>Diese Website</h3>
+              <p>Startseite, Entstehung und Datenschutz. Ohne Cookies, ohne Analyse und ohne etwas von Dritten zu laden.</p>
+            </div>
+          </li>
+          <li class="tl-item" data-reveal>
+            <time class="tl-date hud" datetime="2026-11-22T12:37">22. Nov. · 12:37</time>
+            <span class="tl-node" aria-hidden="true"></span>
+            <div class="tl-body">
+              <span class="hud">Szenen</span>
+              <h3>Wallpaper 2, schärfer und leichter</h3>
+              <p>Keine verschwommenen Streifen mehr, kräftigere Schatten und weniger Arbeit für die Grafikkarte.</p>
+            </div>
+          </li>
+          <li class="tl-item" data-reveal>
+            <time class="tl-date hud" datetime="2026-11-26T19:32">26. Nov. · 19:32</time>
+            <span class="tl-node" aria-hidden="true"></span>
+            <div class="tl-body">
+              <span class="hud">Audio</span>
+              <h3>Absturzsichere Audioaufnahme</h3>
+              <p>Gibt es einen schweren Audiofehler, öffnet sich die Aufnahme von selbst neu. Und bei Stille fällt der Hintergrund wirklich auf null.</p>
+            </div>
+          </li>
+          <li class="tl-item" data-reveal>
+            <time class="tl-date hud" datetime="2026-11-28">28. Nov.</time>
+            <span class="tl-node" aria-hidden="true"></span>
+            <div class="tl-body">
+              <span class="hud">Sechs neue Szenen</span>
+              <h3>Von 12 auf 18 Szenen</h3>
+              <p>Neu dabei: Mirror Dome, Hyperspace Tunnel, Ink Water, Glyph Rain, Ink Blob und Violet Lines – Block-Skulpturen, Sprünge in den Hyperraum, Tinte unter Wasser, Glyphenregen und Linien, die sich mit der Musik heben.</p>
+              <img src="../img/escenas/hyperspace-tunnel.jpg" alt="Szene Hyperspace Tunnel" loading="lazy" width="320" height="180">
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="lo-que-viene" class="sec" data-choreo data-title="Was kommt">
+        <div class="sec-bar hud"><span>06 / Was kommt</span><span class="sec-bar-r">Plan</span></div>
+        <ol class="tl-list">
+          <li class="tl-item is-next" data-reveal>
+            <span class="tl-date hud">31. Dez. 2026</span>
+            <span class="tl-node" aria-hidden="true"></span>
+            <div class="tl-body">
+              <span class="hud">Start</span>
+              <h3>Öffentliche Beta</h3>
+              <p>Die erste Version für alle, mit Direktdownload von dieser Website.</p>
+            </div>
+          </li>
+          <li class="tl-item is-next" data-reveal>
+            <span class="tl-date hud">Danach</span>
+            <span class="tl-node" aria-hidden="true"></span>
+            <div class="tl-body">
+              <span class="hud">Plattformen</span>
+              <h3>macOS und Linux</h3>
+              <p>Dasselbe Bassline, mit Installern für Mac und Linux.</p>
+            </div>
+          </li>
+          <li class="tl-item is-next" data-reveal>
+            <span class="tl-date hud">Immer</span>
+            <span class="tl-node" aria-hidden="true"></span>
+            <div class="tl-body">
+              <span class="hud">Szenen</span>
+              <h3>Mehr Szenen</h3>
+              <p>Neue Shader, die als Update kommen, ohne zusätzlichen Speicher, wenn du sie nicht nutzt.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </div>
+
+    <section id="descargar" class="sec final" data-choreo data-title="Download">
+      <div class="final-inner">
+        <p class="hud accent-hud" data-reveal>Bassline · v0.1.0</p>
+        <h2 class="h-final" data-reveal>Probier sie heute aus.<br><span class="serif">Und sieh zu, wie sie wächst.</span></h2>
+        <div class="cta-row" data-reveal>
+          <a class="btn btn-primary" href="descargar.html" data-dl-auto>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span data-dl-label>Für Windows herunterladen</span>
+          </a>
+          <a class="btn btn-ghost" href="index.html#descargar">Alle Downloads</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-cols">
+      <div class="foot-brand">
+        <img src="../img/bassline-icon.svg" alt="" width="32" height="32">
+        <p>Animierte Hintergründe, die mit deiner Musik pulsieren. In Rust geschrieben, auf der GPU gerendert.</p>
+      </div>
+      <div>
+        <p class="hud faint">Bassline</p>
+        <ul><li><a href="index.html#escenas">Szenen</a></li><li><a href="index.html#como-funciona">So funktioniert’s</a></li><li><a href="index.html#rendimiento">Leistung</a></li><li><a href="index.html#principios">Prinzipien</a></li><li><a href="descargar.html">Download</a></li></ul>
+      </div>
+      <div>
+        <p class="hud faint">Projekt</p>
+        <ul><li><a href="rendimiento.html">Leistung im Detail</a></li><li><a href="proceso.html">Die Entstehung</a></li><li><a href="privacidad.html">Datenschutz</a></li><li><a href="privacidad.html#terminos">Nutzungsbedingungen</a></li></ul>
+      </div>
+      <div>
+        <p class="hud faint">Szenen</p>
+        <ul class="foot-scenes"></ul>
+      </div>
+    </div>
+    <div class="foot-bar hud"><span>© 2026 Bassline</span><span>In Rust geschrieben · wgpu</span></div>
+  </footer>
+
+  <div class="choreo-veil" aria-hidden="true"></div>
+  <div class="choreo" aria-label="Abschnitte"></div>
+  <div class="ruler" role="scrollbar" aria-controls="main" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Position auf der Seite">
+    <div class="ruler-ticks" aria-hidden="true"></div>
+    <div class="ruler-now" aria-hidden="true"><span class="hud">0</span></div>
+    <div class="ruler-hover" aria-hidden="true"><span class="hud">0</span></div>
+  </div>
+
+  <script src="../js/vendor/lenis.min.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

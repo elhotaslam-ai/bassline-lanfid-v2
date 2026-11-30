@@ -366,9 +366,60 @@ main { padding-top: var(--nav-h); }
 .dl strong { font: 600 20px/1.15 var(--f-display); letter-spacing: -.02em; }
 .dl .hud:first-child { color: var(--muted); }
 .dl:hover { background: var(--bg-raised); }
-.dl-main { background: var(--accent); color: var(--on-accent); }
-.dl-main .hud, .dl-main .hud:first-child { color: color-mix(in srgb, var(--on-accent) 70%, transparent); }
-.dl-main:hover { background: var(--accent-ink); }
+.dl { color: var(--ink); text-decoration: none; }
+/* El sistema detectado se resalta (lo marca main.js con .is-detected) */
+.dl-main, .dl.is-detected { background: var(--accent); color: var(--on-accent); }
+.dl-main .hud, .dl-main .hud:first-child,
+.dl.is-detected .hud, .dl.is-detected .hud:first-child { color: color-mix(in srgb, var(--on-accent) 70%, transparent); }
+.dl-main:hover, .dl.is-detected:hover { background: var(--accent-ink); }
+
+/* --- Selector de idioma (nav) --- */
+.lang { position: relative; display: flex; border-left: 1px solid var(--line); }
+.lang summary {
+  display: flex; align-items: center; gap: 8px; padding: 0 16px; cursor: pointer;
+  list-style: none; color: var(--muted);
+  font: 500 11px/1 var(--f-mono); letter-spacing: .12em;
+  transition: color .2s;
+}
+.lang summary::-webkit-details-marker { display: none; }
+.lang summary svg { width: 15px; height: 15px; }
+.lang summary:hover, .lang[open] summary { color: var(--ink); }
+.lang ul {
+  position: absolute; top: calc(100% + 1px); right: 0; z-index: 60;
+  min-width: 170px; padding: 6px;
+  background: var(--bg-raised); border: 1px solid var(--line-strong);
+  box-shadow: 0 18px 40px #0009;
+}
+.lang a {
+  display: flex; justify-content: space-between; gap: 16px;
+  padding: 9px 10px; text-decoration: none; color: var(--muted); font-size: 14px;
+}
+.lang a::after { content: attr(data-lang); font: 500 10px/1.6 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+.lang a:hover { background: var(--bg); color: var(--ink); }
+.lang a[aria-current] { color: var(--accent-ink); }
+.lang a[aria-current]::after { color: var(--accent); }
+
+/* --- Centro de descargas --- */
+.btn-xl { height: 58px; padding: 0 30px; font-size: 12px; }
+.dl-detectado { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
+.dl-movil { margin-top: 26px; max-width: 40rem; }
+.plataformas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.plat { display: flex; flex-direction: column; gap: 16px; position: relative; scroll-margin-top: calc(var(--nav-h) + 20px); }
+.plat .cell-top { margin-bottom: 18px; }
+.plat h3 { font-size: 30px; }
+.plat-req { display: grid; gap: 8px; flex: 1; }
+.plat-req li { position: relative; padding-left: 18px; color: var(--muted); font-size: 15px; }
+.plat-req li::before { content: ""; position: absolute; left: 0; top: .7em; width: 8px; height: 1px; background: var(--accent); }
+.plat .btn { align-self: flex-start; }
+.plat:not(.is-detected) .btn-primary { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+.plat:not(.is-detected) .btn-primary:hover { border-color: var(--accent); color: var(--accent-ink); }
+.plat-tuyo { visibility: hidden; }
+.plat.is-detected { background: color-mix(in srgb, var(--accent) 6%, var(--bg)); box-shadow: inset 0 2px 0 var(--accent); }
+.plat.is-detected .plat-tuyo { visibility: visible; }
+@media (max-width: 960px) {
+  .plataformas { grid-template-columns: 1fr; }
+  .lang summary { padding: 0 12px; }
+}
 
 /* --- Footer --- */
 .footer { border-top: 1px solid var(--line); }

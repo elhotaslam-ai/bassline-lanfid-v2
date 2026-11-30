@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Performance · Bassline</title>
+  <meta name="description" content="Bassline uses 70 MB of RAM and 1.5% CPU. The measurements, how we got there and how to check them on your machine.">
+  <meta name="theme-color" content="#131321">
+  <link rel="icon" type="image/png" href="../img/favicon.png">
+  <script src="../js/idioma.js"></script>
+  <link rel="preload" href="../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#memoria">Skip to content</a>
+
+  <header class="nav">
+    <a class="nav-logo" href="index.html" aria-label="Bassline, home">
+      <img src="../img/bassline-icon.svg" alt="" width="26" height="26">
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="index.html">Home</a>
+      <a href="index.html#escenas">Scenes</a>
+      <a href="index.html#como-funciona">How it works</a>
+      <a href="rendimiento.html" class="is-current" aria-current="page">Performance</a>
+      <a href="proceso.html">Process</a>
+      <a href="privacidad.html">Privacy</a>
+    </nav>
+    <div class="nav-end">
+      <details class="lang">
+        <summary aria-label="Language"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M1.8 8h12.4M8 1.8c2 2 2 10.4 0 12.4M8 1.8c-2 2-2 10.4 0 12.4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="lang-code">EN</span></summary>
+        <ul translate="no">
+          <li><a data-lang="es" href="../rendimiento.html" hreflang="es" lang="es">Español</a></li>
+          <li><a data-lang="en" href="../en/rendimiento.html" hreflang="en" lang="en" aria-current="true">English</a></li>
+          <li><a data-lang="fr" href="../fr/rendimiento.html" hreflang="fr" lang="fr">Français</a></li>
+          <li><a data-lang="de" href="../de/rendimiento.html" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a data-lang="pt" href="../pt/rendimiento.html" hreflang="pt" lang="pt">Português</a></li>
+          <li><a data-lang="it" href="../it/rendimiento.html" hreflang="it" lang="it">Italiano</a></li>
+        </ul>
+      </details>
+      <span class="nav-version">v0.1.0</span>
+      <a class="nav-cta" href="descargar.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg> Download</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- CABECERA -->
+    <section id="rendimiento" class="page-hero" data-choreo data-title="Performance">
+      <div class="sec-bar hud"><span>Performance / In depth</span><span class="sec-bar-r">Measured on Windows · Release build</span></div>
+      <div class="sec-pad">
+        <h1 class="h1" data-reveal>70 MB. <span class="serif">1.5% CPU.</span></h1>
+        <p class="lead" data-reveal>A wallpaper that moves with your music shouldn’t eat your computer. Here are the measurements, how we got there and how to check them yourself.</p>
+        <p class="hud page-meta" data-reveal>Test machine · <mark class="todo">[pendiente: procesador, gráfica y RAM del equipo de medida]</mark></p>
+      </div>
+      <div class="grid facts">
+        <div class="cell" data-reveal>
+          <span class="hud faint">Memory</span>
+          <p class="fact-num"><span data-count="70">70</span><small>MB</small></p>
+          <p>Of RAM with an animated wallpaper running.</p>
+        </div>
+        <div class="cell" data-reveal>
+          <span class="hud faint">Processor</span>
+          <p class="fact-num">1,5<small>% CPU</small></p>
+          <p>The graphics card does the drawing; the CPU only listens to the audio.</p>
+        </div>
+        <div class="cell" data-reveal>
+          <span class="hud faint">Since the first version</span>
+          <p class="fact-num">−<span data-count="89">89</span><small>%</small></p>
+          <p>From 657 MB down to 70 MB of memory.</p>
+        </div>
+        <div class="cell" data-reveal>
+          <span class="hud faint">Tray icon</span>
+          <p class="fact-num"><span data-count="3">3</span><small>MB</small></p>
+          <p>Its own process, with no graphics, that only runs the menu.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 MEMORIA -->
+    <section id="memoria" class="sec" data-choreo data-title="Memory">
+      <div class="sec-bar hud"><span>01 / Memory</span><span class="sec-bar-r">Every measurement</span></div>
+      <div class="sec-pad">
+        <h2 class="h2" data-reveal>From 676 MB to <span class="accent">70</span>.</h2>
+        <p class="lead" data-reveal>Each row is a real measurement of memory use (working set) of all Bassline processes together, in a release build, taken throughout the optimizations.</p>
+      </div>
+      <div class="grid perf">
+        <div class="cell chart" data-reveal>
+          <span class="hud faint">Bassline total memory (MB)</span>
+          <ul class="bars bars-wide" style="--max:676">
+            <li style="--v:676"><span class="hud">Start · panel open</span><i></i><b>676</b></li>
+            <li style="--v:657"><span class="hud">Start · in the tray</span><i></i><b>657</b></li>
+            <li style="--v:312"><span class="hud">Phase 1 · panel open</span><i></i><b>312</b></li>
+            <li style="--v:320"><span class="hud">Phase 1 · in the tray</span><i></i><b>320</b></li>
+            <li style="--v:320"><span class="hud">Phase 2 · single .exe</span><i></i><b>320</b></li>
+            <li style="--v:157"><span class="hud">Phase 3 · idle</span><i></i><b>157</b></li>
+            <li style="--v:70" class="is-now"><span class="hud">Now</span><i></i><b>70</b></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 COMO -->
+    <section id="como" class="sec" data-choreo data-title="How">
+      <div class="sec-bar hud"><span>02 / How we did it</span><span class="sec-bar-r">No marketing tricks</span></div>
+      <div class="sec-pad">
+        <h2 class="h2" data-reveal>By cutting what’s <span class="serif">not needed.</span></h2>
+        <p class="lead" data-reveal>There’s no magic optimization: just six small decisions that add up.</p>
+      </div>
+      <ul class="grid principles">
+        <li class="cell" data-reveal>
+          <div class="cell-top"><span class="cell-icon"><svg viewBox="0 0 20 20"><path d="M3 5h14v10H3zM6 15v2m8-2v2M6 8h3v4H6zm5 0h3v4h-3z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span><span class="hud faint">01</span></div>
+          <h3>Right-sized graphics memory</h3>
+          <p>By default, the graphics library reserved blocks of 128 MB of GPU memory and 64 MB of system memory in every process. Bassline uses a 48-byte buffer: now it reserves 8 and 4. That alone: −364 MB.</p>
+        </li>
+        <li class="cell" data-reveal>
+          <div class="cell-top"><span class="cell-icon"><svg viewBox="0 0 20 20"><path d="M4 3h9l3 3v11H4zM13 3v3h3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span><span class="hud faint">02</span></div>
+          <h3>A single executable</h3>
+          <p>There used to be two nearly identical programs, and Windows doesn’t share their code in memory. Now the wallpaper is the same <code>bassline.exe</code> in another mode, so it’s shared.</p>
+        </li>
+        <li class="cell" data-reveal>
+          <div class="cell-top"><span class="cell-icon"><svg viewBox="0 0 20 20"><path d="M2 15h16M5 15V9h10v6M8 6h4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="hud faint">03</span></div>
+          <h3>A tray with no graphics</h3>
+          <p>The tray icon is its own 3 MB process that never touches the graphics card. The panel only exists while you’re looking at it and closes itself 30 seconds after you hide it.</p>
+        </li>
+        <li class="cell" data-reveal>
+          <div class="cell-top"><span class="cell-icon"><svg viewBox="0 0 20 20"><path d="m7 6-4 4 4 4m6-8 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="hud faint">04</span></div>
+          <h3>On-demand shaders</h3>
+          <p>Each scene is compiled the first time it’s drawn, not at startup. Scenes unused for a while are released. Having 18 scenes costs no memory if you use one.</p>
+        </li>
+        <li class="cell" data-reveal>
+          <div class="cell-top"><span class="cell-icon"><svg viewBox="0 0 20 20"><path d="M3 4h14v12H3zM3 13l4-4 3 3 2-2 5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span><span class="hud faint">05</span></div>
+          <h3>Thumbnails that let go</h3>
+          <p>The gallery thumbnails used to hold about 11 MB forever. Now they only live while they’re visible and are recreated when you go back to the gallery.</p>
+        </li>
+        <li class="cell" data-reveal>
+          <div class="cell-top"><span class="cell-icon"><svg viewBox="0 0 20 20"><path d="M3 14V9m3.5 5V5m3.5 9V8m3.5 6V3M17 14v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="hud faint">06</span></div>
+          <h3>No wasted audio work</h3>
+          <p>The analysis reuses its memory instead of asking for 8 KB of new memory 43 times a second. And in silence, the bands drop to zero within half a second.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 03 PROCESOS -->
+    <section id="procesos" class="sec" data-choreo data-title="Processes">
+      <div class="sec-bar hud"><span>03 / Processes</span><span class="sec-bar-r">What you’ll see in Task Manager</span></div>
+      <div class="legal">
+        <div class="legal-aside"><p class="hud">Each piece does one thing</p></div>
+        <div>
+          <h2 data-reveal>Three pieces, one program.</h2>
+          <p>Bassline splits into small processes of the same <code>bassline.exe</code>. So when you’re not looking at the panel, you don’t pay for a window.</p>
+          <div class="paths">
+            <div><span class="hud">Tray</span><span><strong>Always.</strong> The icon and its menu. It starts and watches the wallpaper, and restarts it if it crashes. About 3 MB, no graphics.</span></div>
+            <div><span class="hud">Wallpaper</span><span><strong>While it’s on.</strong> Listens to the audio and draws the scene behind your windows.</span></div>
+            <div><span class="hud">Panel</span><span><strong>Only while you look at it.</strong> The window for picking and tweaking scenes. It closes itself 30 s after you hide it.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 AJUSTES -->
+    <section id="ajustes" class="sec" data-choreo data-title="Settings">
+      <div class="sec-bar hud"><span>04 / Power settings</span><span class="sec-bar-r">You decide how much it uses</span></div>
+      <div class="sec-pad">
+        <h2 class="h2" data-reveal>Even lighter, <span class="serif">if you want.</span></h2>
+        <p class="lead" data-reveal>In Settings you can lower its usage even further, especially on laptops.</p>
+      </div>
+      <ul class="grid facts">
+        <li class="cell" data-reveal>
+          <span class="hud faint">FPS limit</span>
+          <h3>30, 60 or 120</h3>
+          <p>At 30 FPS the graphics card works half as much as at 60, and on a wallpaper you barely notice.</p>
+        </li>
+        <li class="cell" data-reveal>
+          <span class="hud faint">Shader quality</span>
+          <h3>Balanced, High or Ultra 4K</h3>
+          <p>“Balanced” draws fewer layers and a softer glow. Ideal for laptops.</p>
+        </li>
+        <li class="cell" data-reveal>
+          <span class="hud faint">Pause for games</span>
+          <h3>0 while you play</h3>
+          <p>With a game or anything full screen, the wallpaper stops and leaves the whole graphics card free.</p>
+        </li>
+        <li class="cell" data-reveal>
+          <span class="hud faint">Pause behind windows</span>
+          <h3>If it can’t be seen, it isn’t drawn</h3>
+          <p>With a maximized window on top, the wallpaper stops until it’s visible again.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 05 MIDELO TU -->
+    <section id="medir" class="sec" data-choreo data-title="Measure it">
+      <div class="sec-bar hud"><span>05 / Measure it yourself</span><span class="sec-bar-r">One minute</span></div>
+      <div class="legal">
+        <div class="legal-aside"><p class="hud">Don’t take our word for it</p></div>
+        <div>
+          <h2 data-reveal>Check it on your machine.</h2>
+          <h3>1. Open Task Manager</h3>
+          <p>Press <code>Ctrl</code> + <code>Shift</code> + <code>Esc</code> and go to the <strong>Details</strong> tab.</p>
+          <h3>2. Find bassline.exe</h3>
+          <p>You’ll see one process for each piece that’s running: the tray, the wallpaper and, if it’s open, the panel. Add up the memory column for all of them.</p>
+          <h3>3. Play music</h3>
+          <p>Watch the CPU column with something playing. You’ll find the graphics card under <strong>Performance → GPU</strong>.</p>
+          <div class="callout" data-reveal>
+            <p><strong>Keep in mind:</strong> the numbers change with the scene, the resolution, the number of monitors and the quality and FPS settings.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="descargar" class="sec final" data-choreo data-title="Download">
+      <div class="final-inner">
+        <p class="hud accent-hud" data-reveal>Bassline · v0.1.0</p>
+        <h2 class="h-final" data-reveal>All the music.<br><span class="serif">Hardly any computer.</span></h2>
+        <div class="cta-row" data-reveal>
+          <a class="btn btn-primary" href="descargar.html" data-dl-auto>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span data-dl-label>Download for Windows</span>
+          </a>
+          <a class="btn btn-ghost" href="index.html#descargar">All downloads</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-cols">
+      <div class="foot-brand">
+        <img src="../img/bassline-icon.svg" alt="" width="32" height="32">
+        <p>Animated wallpapers that pulse with your music. Built in Rust, rendered on the GPU.</p>
+      </div>
+      <div>
+        <p class="hud faint">Bassline</p>
+        <ul><li><a href="index.html#escenas">Scenes</a></li><li><a href="index.html#como-funciona">How it works</a></li><li><a href="index.html#rendimiento">Performance</a></li><li><a href="index.html#principios">Principles</a></li><li><a href="descargar.html">Download</a></li></ul>
+      </div>
+      <div>
+        <p class="hud faint">Project</p>
+        <ul><li><a href="rendimiento.html">Performance in depth</a></li><li><a href="proceso.html">The process</a></li><li><a href="privacidad.html">Privacy</a></li><li><a href="privacidad.html#terminos">Terms of use</a></li></ul>
+      </div>
+      <div>
+        <p class="hud faint">Scenes</p>
+        <ul class="foot-scenes"></ul>
+      </div>
+    </div>
+    <div class="foot-bar hud"><span>© 2026 Bassline</span><span>Built in Rust · wgpu</span></div>
+  </footer>
+
+  <div class="choreo-veil" aria-hidden="true"></div>
+  <div class="choreo" aria-label="Sections"></div>
+  <div class="ruler" role="scrollbar" aria-controls="main" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Position on the page">
+    <div class="ruler-ticks" aria-hidden="true"></div>
+    <div class="ruler-now" aria-hidden="true"><span class="hud">0</span></div>
+    <div class="ruler-hover" aria-hidden="true"><span class="hud">0</span></div>
+  </div>
+
+  <script src="../js/vendor/lenis.min.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

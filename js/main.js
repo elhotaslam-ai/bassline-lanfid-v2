@@ -1,14 +1,16 @@
 // Bassline · landing
+// 0. Idioma, textos y deteccion del sistema (Windows / Mac / Linux)
 // 1. Galeria de escenas (datos -> tarjetas)
 // 2. Scroll suave (Lenis) y enlaces internos
 // 3. Aparicion al hacer scroll + contadores
 // 4. Fondo WebGL del heroe (anillos que laten con un bombo sintetico)
 // 5. Coreografia de titulos de seccion (capa fija, esquina derecha)
 // 6. Regla de scroll a la derecha
+// 7. Linea de tiempo (proceso.html)
 //
-// Los botones [data-download] todavia no hacen nada: cuando haya enlaces,
-// basta con escuchar el clic aqui y redirigir segun data-download
-// ("windows" | "macos" | "linux").
+// Las paginas traducidas (en/, fr/, de/, pt/, it/) las genera
+// i18n/generar.py a partir de las espanolas; los textos que pinta este
+// archivo estan aqui abajo, en TEXTOS.
 
 (() => {
   "use strict";
@@ -19,28 +21,278 @@
   const desktop = matchMedia("(min-width: 960px)");
 
   /* ---------------------------------------------------------------
+     0. Idioma, textos y sistema
+     --------------------------------------------------------------- */
+  // Las paginas traducidas viven un nivel por debajo: data-root="../"
+  const RAIZ = root.dataset.root || "";
+  const IDIOMA = (root.lang || "es").slice(0, 2);
+
+  // URL de cada instalador. Mientras sea null, el boton no hace nada.
+  // Ejemplo: windows: "https://github.com/<usuario>/<repo>/releases/latest"
+  const DESCARGAS = { windows: null, macos: null, linux: null };
+
+  const TEXTOS = {
+    es: {
+      irA: "Ir a", alt: "Escena {n} de Bassline", reactiva: "Reactiva", pronto: "Próximamente",
+      masTitulo: "Más escenas en camino.",
+      masTexto: "Cada escena es un shader que corre en tu gráfica. Estamos preparando más y cada una llega como actualización.",
+      descargarBassline: "Descargar Bassline",
+      para: { windows: "Descargar para Windows", macos: "Descargar para Mac", linux: "Descargar para Linux" },
+      detectado: "Detectado: {so}", movil: "Detectado: móvil o tablet",
+      meta: { windows: "Windows 10 y 11 · Instalador MSI (64-bit) · Sin permisos de administrador", macos: "macOS · Apple Silicon e Intel", linux: "Linux · X11 y Wayland" },
+      cat: { resonance: "Resonancia", kinetic: "Cinética", terrain: "Terreno", obsidian: "Obsidiana", portal: "Portal", synthwave: "Synthwave", liquid: "Líquido", orbit: "Órbita", sculptures: "Esculturas" },
+      tag: { neon: "Neón", geometric: "Geométrico", reactive3d: "3D reactivo", dark: "Oscuro", calm: "Calma", liquid: "Líquido" },
+      nombre: { ondas: "Ondas", tunel: "Túnel", rejilla: "Rejilla" },
+      desc: {
+        "ondas": "Franjas que se cruzan y laten con los graves.",
+        "tunel": "Anillos que salen del centro con cada golpe de bombo.",
+        "rejilla": "Ecualizador de bloques: graves, medios y agudos.",
+        "shatter-wave": "Cinta de obsidiana con neón sobre esquirlas rotas.",
+        "event-horizon": "Anillos concéntricos de neón con humo que respira con los graves.",
+        "wave-grid": "Llanura de rejilla de neón que ondula bajo un cielo oscuro.",
+        "glass-silk": "Cintas de cristal líquido que fluyen sobre negro.",
+        "glass-orbit": "Esfera de cristal con órbitas que crecen con los graves y se encogen con los agudos.",
+        "neon-horizon": "Barras de ecualizador de neón sobre un suelo de cuadrícula en perspectiva.",
+        "silver-flow": "Costillas de plata satinada que fluyen en diagonal y se pliegan en ondas.",
+        "wallpaper-1": "Esfera de miles de pinchos que crecen con los graves sobre negro puro.",
+        "wallpaper-2": "Paisaje de cubos con vetas de color y destellos blancos; la cámara avanza despacio.",
+        "mirror-dome": "Esfera de bloques extruidos que suben y brillan con ondas de anillos.",
+        "hyperspace-tunnel": "Líneas de luz que vuelan desde un punto de fuga con estela y resplandor central.",
+        "ink-water": "Tinta que florece bajo el agua en volutas lentas y manchas que nacen con cada golpe.",
+        "glyph-rain": "Columnas de glifos abstractos que caen con un líder brillante y ráfagas con cada golpe.",
+        "ink-blob": "Gota de tinta brillante con pinchos que crecen y se retuercen con el sonido.",
+        "violet-lines": "Líneas de neón lisas en silencio que se levantan en colinas suaves con la música.",
+      },
+    },
+    en: {
+      irA: "Go to", alt: "Bassline scene: {n}", reactiva: "Reactive", pronto: "Coming soon",
+      masTitulo: "More scenes on the way.",
+      masTexto: "Every scene is a shader running on your graphics card. We're making more, and each one arrives as an update.",
+      descargarBassline: "Download Bassline",
+      para: { windows: "Download for Windows", macos: "Download for Mac", linux: "Download for Linux" },
+      detectado: "Detected: {so}", movil: "Detected: phone or tablet",
+      meta: { windows: "Windows 10 and 11 · MSI installer (64-bit) · No admin rights needed", macos: "macOS · Apple Silicon and Intel", linux: "Linux · X11 and Wayland" },
+      cat: { resonance: "Resonance", kinetic: "Kinetic", terrain: "Terrain", obsidian: "Obsidian", portal: "Portal", synthwave: "Synthwave", liquid: "Liquid", orbit: "Orbit", sculptures: "Sculptures" },
+      tag: { neon: "Neon", geometric: "Geometric", reactive3d: "Reactive 3D", dark: "Dark", calm: "Calm", liquid: "Liquid" },
+      nombre: { ondas: "Waves", tunel: "Tunnel", rejilla: "Grid" },
+      desc: {
+        "ondas": "Crossing stripes that pulse with the bass.",
+        "tunel": "Rings that burst from the center with every kick.",
+        "rejilla": "Block equalizer: bass, mids and highs.",
+        "shatter-wave": "An obsidian ribbon with neon over shattered shards.",
+        "event-horizon": "Concentric neon rings with smoke that breathes with the bass.",
+        "wave-grid": "A neon grid plain rolling in waves under a dark sky.",
+        "glass-silk": "Liquid glass ribbons flowing over black.",
+        "glass-orbit": "A glass sphere with orbits that grow with the bass and shrink with the treble.",
+        "neon-horizon": "Neon equalizer bars over a perspective grid floor.",
+        "silver-flow": "Satin silver ribs flowing diagonally and folding into waves.",
+        "wallpaper-1": "A sphere of thousands of spikes that grow with the bass, on pure black.",
+        "wallpaper-2": "A cube landscape with colored veins and white sparkles; the camera glides slowly.",
+        "mirror-dome": "A sphere of extruded blocks that rise and glow with rippling rings.",
+        "hyperspace-tunnel": "Streaks of light flying from a vanishing point, with trails and a central glow.",
+        "ink-water": "Ink blooming underwater in slow swirls, with blots born on every beat.",
+        "glyph-rain": "Columns of abstract glyphs falling with a bright leader and bursts on every beat.",
+        "ink-blob": "A glowing ink drop with spikes that grow and twist with the sound.",
+        "violet-lines": "Neon lines, flat in silence, that rise into soft hills with the music.",
+      },
+    },
+    fr: {
+      irA: "Aller à", alt: "Scène {n} de Bassline", reactiva: "Réactive", pronto: "Bientôt",
+      masTitulo: "D’autres scènes arrivent.",
+      masTexto: "Chaque scène est un shader qui tourne sur votre carte graphique. Nous en préparons d’autres, et chacune arrive avec une mise à jour.",
+      descargarBassline: "Télécharger Bassline",
+      para: { windows: "Télécharger pour Windows", macos: "Télécharger pour Mac", linux: "Télécharger pour Linux" },
+      detectado: "Détecté : {so}", movil: "Détecté : mobile ou tablette",
+      meta: { windows: "Windows 10 et 11 · Installateur MSI (64 bits) · Sans droits d’administrateur", macos: "macOS · Apple Silicon et Intel", linux: "Linux · X11 et Wayland" },
+      cat: { resonance: "Résonance", kinetic: "Cinétique", terrain: "Terrain", obsidian: "Obsidienne", portal: "Portail", synthwave: "Synthwave", liquid: "Liquide", orbit: "Orbite", sculptures: "Sculptures" },
+      tag: { neon: "Néon", geometric: "Géométrique", reactive3d: "3D réactive", dark: "Sombre", calm: "Calme", liquid: "Liquide" },
+      nombre: { ondas: "Waves", tunel: "Tunnel", rejilla: "Grid" },
+      desc: {
+        "ondas": "Des bandes qui se croisent et battent avec les basses.",
+        "tunel": "Des anneaux qui jaillissent du centre à chaque coup de grosse caisse.",
+        "rejilla": "Égaliseur en blocs : basses, médiums et aigus.",
+        "shatter-wave": "Un ruban d’obsidienne néon au-dessus d’éclats brisés.",
+        "event-horizon": "Des anneaux néon concentriques et une fumée qui respire avec les basses.",
+        "wave-grid": "Une plaine de grille néon qui ondule sous un ciel sombre.",
+        "glass-silk": "Des rubans de verre liquide qui coulent sur fond noir.",
+        "glass-orbit": "Une sphère de verre aux orbites qui grandissent avec les basses et rétrécissent avec les aigus.",
+        "neon-horizon": "Des barres d’égaliseur néon sur un sol quadrillé en perspective.",
+        "silver-flow": "Des nervures d’argent satiné qui coulent en diagonale et se plient en vagues.",
+        "wallpaper-1": "Une sphère de milliers de pointes qui grandissent avec les basses, sur un noir pur.",
+        "wallpaper-2": "Un paysage de cubes veiné de couleurs et d’éclats blancs ; la caméra avance lentement.",
+        "mirror-dome": "Une sphère de blocs extrudés qui montent et brillent au rythme d’ondes d’anneaux.",
+        "hyperspace-tunnel": "Des traits de lumière jaillissant d’un point de fuite, avec traînées et halo central.",
+        "ink-water": "De l’encre qui fleurit sous l’eau en lentes volutes, avec des taches qui naissent à chaque battement.",
+        "glyph-rain": "Des colonnes de glyphes abstraits qui tombent avec une tête lumineuse et des rafales à chaque battement.",
+        "ink-blob": "Une goutte d’encre brillante hérissée de pointes qui grandissent et se tordent avec le son.",
+        "violet-lines": "Des lignes néon, plates dans le silence, qui se soulèvent en douces collines avec la musique.",
+      },
+    },
+    de: {
+      irA: "Gehe zu", alt: "Bassline-Szene {n}", reactiva: "Reaktiv", pronto: "Demnächst",
+      masTitulo: "Weitere Szenen sind unterwegs.",
+      masTexto: "Jede Szene ist ein Shader, der auf deiner Grafikkarte läuft. Wir arbeiten an weiteren, und jede kommt als Update.",
+      descargarBassline: "Bassline herunterladen",
+      para: { windows: "Für Windows herunterladen", macos: "Für Mac herunterladen", linux: "Für Linux herunterladen" },
+      detectado: "Erkannt: {so}", movil: "Erkannt: Handy oder Tablet",
+      meta: { windows: "Windows 10 und 11 · MSI-Installer (64 Bit) · Ohne Administratorrechte", macos: "macOS · Apple Silicon und Intel", linux: "Linux · X11 und Wayland" },
+      cat: { resonance: "Resonanz", kinetic: "Kinetik", terrain: "Terrain", obsidian: "Obsidian", portal: "Portal", synthwave: "Synthwave", liquid: "Flüssig", orbit: "Orbit", sculptures: "Skulpturen" },
+      tag: { neon: "Neon", geometric: "Geometrisch", reactive3d: "Reaktives 3D", dark: "Dunkel", calm: "Ruhig", liquid: "Flüssig" },
+      nombre: { ondas: "Waves", tunel: "Tunnel", rejilla: "Grid" },
+      desc: {
+        "ondas": "Sich kreuzende Streifen, die mit dem Bass pulsieren.",
+        "tunel": "Ringe, die bei jedem Kick aus der Mitte schießen.",
+        "rejilla": "Block-Equalizer: Bässe, Mitten und Höhen.",
+        "shatter-wave": "Ein Obsidianband mit Neon über zersplitterten Scherben.",
+        "event-horizon": "Konzentrische Neonringe mit Rauch, der mit dem Bass atmet.",
+        "wave-grid": "Eine Neon-Gitterebene, die unter dunklem Himmel wogt.",
+        "glass-silk": "Bänder aus flüssigem Glas, die über Schwarz fließen.",
+        "glass-orbit": "Eine Glaskugel mit Umlaufbahnen, die mit dem Bass wachsen und mit den Höhen schrumpfen.",
+        "neon-horizon": "Neon-Equalizer-Balken über einem Gitterboden in Perspektive.",
+        "silver-flow": "Satinierte Silberrippen, die diagonal fließen und sich zu Wellen falten.",
+        "wallpaper-1": "Eine Kugel aus Tausenden Stacheln, die mit dem Bass wachsen, auf reinem Schwarz.",
+        "wallpaper-2": "Eine Würfellandschaft mit farbigen Adern und weißem Funkeln; die Kamera gleitet langsam.",
+        "mirror-dome": "Eine Kugel aus hervortretenden Blöcken, die sich mit Ringwellen heben und leuchten.",
+        "hyperspace-tunnel": "Lichtstreifen, die aus einem Fluchtpunkt fliegen, mit Schweif und Leuchten in der Mitte.",
+        "ink-water": "Tinte, die unter Wasser in langsamen Schwaden aufblüht, mit Flecken bei jedem Beat.",
+        "glyph-rain": "Säulen abstrakter Glyphen, die mit hellem Kopf fallen, mit Schauern bei jedem Beat.",
+        "ink-blob": "Ein leuchtender Tintentropfen mit Stacheln, die mit dem Klang wachsen und sich winden.",
+        "violet-lines": "Neonlinien, glatt in der Stille, die sich mit der Musik zu sanften Hügeln heben.",
+      },
+    },
+    pt: {
+      irA: "Ir para", alt: "Cena {n} do Bassline", reactiva: "Reativa", pronto: "Em breve",
+      masTitulo: "Mais cenas a caminho.",
+      masTexto: "Cada cena é um shader que roda na sua placa de vídeo. Estamos preparando mais, e cada uma chega como atualização.",
+      descargarBassline: "Baixar o Bassline",
+      para: { windows: "Baixar para Windows", macos: "Baixar para Mac", linux: "Baixar para Linux" },
+      detectado: "Detectado: {so}", movil: "Detectado: celular ou tablet",
+      meta: { windows: "Windows 10 e 11 · Instalador MSI (64 bits) · Sem permissão de administrador", macos: "macOS · Apple Silicon e Intel", linux: "Linux · X11 e Wayland" },
+      cat: { resonance: "Ressonância", kinetic: "Cinética", terrain: "Terreno", obsidian: "Obsidiana", portal: "Portal", synthwave: "Synthwave", liquid: "Líquido", orbit: "Órbita", sculptures: "Esculturas" },
+      tag: { neon: "Neon", geometric: "Geométrico", reactive3d: "3D reativo", dark: "Escuro", calm: "Calmo", liquid: "Líquido" },
+      nombre: { ondas: "Waves", tunel: "Tunnel", rejilla: "Grid" },
+      desc: {
+        "ondas": "Faixas que se cruzam e pulsam com os graves.",
+        "tunel": "Anéis que saem do centro a cada batida do bumbo.",
+        "rejilla": "Equalizador de blocos: graves, médios e agudos.",
+        "shatter-wave": "Uma fita de obsidiana com neon sobre estilhaços.",
+        "event-horizon": "Anéis concêntricos de neon com fumaça que respira com os graves.",
+        "wave-grid": "Uma planície de grade neon que ondula sob um céu escuro.",
+        "glass-silk": "Fitas de vidro líquido que fluem sobre o preto.",
+        "glass-orbit": "Uma esfera de vidro com órbitas que crescem com os graves e encolhem com os agudos.",
+        "neon-horizon": "Barras de equalizador neon sobre um piso quadriculado em perspectiva.",
+        "silver-flow": "Costelas de prata acetinada que fluem na diagonal e se dobram em ondas.",
+        "wallpaper-1": "Uma esfera de milhares de espinhos que crescem com os graves sobre preto puro.",
+        "wallpaper-2": "Uma paisagem de cubos com veios coloridos e brilhos brancos; a câmera avança devagar.",
+        "mirror-dome": "Uma esfera de blocos extrudados que sobem e brilham com ondas de anéis.",
+        "hyperspace-tunnel": "Linhas de luz que voam de um ponto de fuga, com rastro e brilho central.",
+        "ink-water": "Tinta que floresce debaixo d’água em volutas lentas, com manchas que nascem a cada batida.",
+        "glyph-rain": "Colunas de glifos abstratos que caem com uma ponta brilhante e rajadas a cada batida.",
+        "ink-blob": "Uma gota de tinta brilhante com espinhos que crescem e se retorcem com o som.",
+        "violet-lines": "Linhas de neon, lisas no silêncio, que se erguem em colinas suaves com a música.",
+      },
+    },
+    it: {
+      irA: "Vai a", alt: "Scena {n} di Bassline", reactiva: "Reattiva", pronto: "Prossimamente",
+      masTitulo: "Altre scene in arrivo.",
+      masTexto: "Ogni scena è uno shader che gira sulla tua scheda grafica. Ne stiamo preparando altre e ognuna arriva come aggiornamento.",
+      descargarBassline: "Scarica Bassline",
+      para: { windows: "Scarica per Windows", macos: "Scarica per Mac", linux: "Scarica per Linux" },
+      detectado: "Rilevato: {so}", movil: "Rilevato: smartphone o tablet",
+      meta: { windows: "Windows 10 e 11 · Installer MSI (64 bit) · Senza permessi di amministratore", macos: "macOS · Apple Silicon e Intel", linux: "Linux · X11 e Wayland" },
+      cat: { resonance: "Risonanza", kinetic: "Cinetica", terrain: "Terreno", obsidian: "Ossidiana", portal: "Portale", synthwave: "Synthwave", liquid: "Liquido", orbit: "Orbita", sculptures: "Sculture" },
+      tag: { neon: "Neon", geometric: "Geometrico", reactive3d: "3D reattivo", dark: "Scuro", calm: "Calmo", liquid: "Liquido" },
+      nombre: { ondas: "Waves", tunel: "Tunnel", rejilla: "Grid" },
+      desc: {
+        "ondas": "Fasce che si incrociano e pulsano con i bassi.",
+        "tunel": "Anelli che escono dal centro a ogni colpo di cassa.",
+        "rejilla": "Equalizzatore a blocchi: bassi, medi e alti.",
+        "shatter-wave": "Un nastro di ossidiana al neon sopra schegge frantumate.",
+        "event-horizon": "Anelli concentrici al neon con un fumo che respira con i bassi.",
+        "wave-grid": "Una pianura a griglia al neon che ondeggia sotto un cielo scuro.",
+        "glass-silk": "Nastri di vetro liquido che scorrono sul nero.",
+        "glass-orbit": "Una sfera di vetro con orbite che crescono con i bassi e si restringono con gli alti.",
+        "neon-horizon": "Barre di equalizzatore al neon su un pavimento a griglia in prospettiva.",
+        "silver-flow": "Costole d’argento satinato che scorrono in diagonale e si piegano in onde.",
+        "wallpaper-1": "Una sfera di migliaia di aculei che crescono con i bassi, su nero puro.",
+        "wallpaper-2": "Un paesaggio di cubi con venature colorate e scintille bianche; la camera avanza piano.",
+        "mirror-dome": "Una sfera di blocchi estrusi che salgono e brillano con onde di anelli.",
+        "hyperspace-tunnel": "Scie di luce che volano da un punto di fuga, con strascico e bagliore centrale.",
+        "ink-water": "Inchiostro che fiorisce sott’acqua in volute lente, con macchie che nascono a ogni battito.",
+        "glyph-rain": "Colonne di glifi astratti che cadono con una testa luminosa e raffiche a ogni battito.",
+        "ink-blob": "Una goccia d’inchiostro luminosa con aculei che crescono e si contorcono con il suono.",
+        "violet-lines": "Linee al neon, piatte nel silenzio, che si sollevano in dolci colline con la musica.",
+      },
+    },
+  };
+  const T = TEXTOS[IDIOMA] || TEXTOS.es;
+
+  // Que ordenador tiene quien visita: "windows" | "macos" | "linux" | "movil" | null
+  function detectarSO() {
+    const ua = navigator.userAgent || "";
+    const uad = navigator.userAgentData;
+    const plataforma = (uad && uad.platform) || navigator.platform || "";
+    if ((uad && uad.mobile) || /android|iphone|ipad|ipod/i.test(ua)) return "movil";
+    if (/win/i.test(plataforma) || /windows/i.test(ua)) return "windows";
+    // Los iPad recientes dicen ser un Mac: los delata la pantalla tactil
+    if (/mac/i.test(plataforma) || /mac os x/i.test(ua)) return navigator.maxTouchPoints > 1 ? "movil" : "macos";
+    if (/linux|x11|cros/i.test(plataforma + " " + ua)) return "linux";
+    return null;
+  }
+  const SO = detectarSO();
+  const NOMBRE_SO = { windows: "Windows", macos: "Mac", linux: "Linux" };
+
+  function aplicarSistema() {
+    const conocido = SO && SO !== "movil";
+    // Botones principales: "Descargar para <tu sistema>"
+    document.querySelectorAll("[data-dl-auto]").forEach((el) => {
+      if (!conocido) return;
+      const etiqueta = el.querySelector("[data-dl-label]") || el;
+      etiqueta.textContent = T.para[SO];
+      if (el.hasAttribute("data-download")) el.dataset.download = SO;
+    });
+    document.querySelectorAll("[data-dl-meta]").forEach((el) => { if (conocido) el.textContent = T.meta[SO]; });
+    document.querySelectorAll("[data-so-nombre]").forEach((el) => { if (conocido) el.textContent = NOMBRE_SO[SO] + "."; });
+    document.querySelectorAll("[data-so-texto]").forEach((el) => {
+      if (conocido) el.textContent = T.detectado.replace("{so}", NOMBRE_SO[SO]);
+      else if (SO === "movil") el.textContent = T.movil;
+    });
+    // Tarjetas por sistema: se resalta la tuya
+    document.querySelectorAll("[data-dl-os]").forEach((el) => el.classList.toggle("is-detected", el.dataset.dlOs === SO));
+    document.querySelectorAll("[data-movil]").forEach((el) => { el.hidden = SO !== "movil"; });
+  }
+
+  // Botones de descarga reales (centro de descargas): solo actuan si hay URL
+  document.addEventListener("click", (ev) => {
+    const b = ev.target.closest("button[data-download]");
+    if (!b) return;
+    const url = DESCARGAS[b.dataset.download];
+    if (url) window.location.href = url;
+  });
+
+  /* ---------------------------------------------------------------
      1. Galeria
      --------------------------------------------------------------- */
   const ESCENAS = [
-    { id: "ondas", nombre: "Ondas", desc: "Franjas que se cruzan y laten con los graves.", cat: "Resonancia", tags: ["Neón"] },
-    { id: "tunel", nombre: "Túnel", desc: "Anillos que salen del centro con cada golpe de bombo.", cat: "Cinética", tags: ["Geométrico"] },
-    { id: "rejilla", nombre: "Rejilla", desc: "Ecualizador de bloques: graves, medios y agudos.", cat: "Terreno", tags: ["Geométrico", "Neón"] },
-    { id: "shatter-wave", nombre: "Shatter Wave", desc: "Cinta de obsidiana con neón sobre esquirlas rotas.", cat: "Obsidiana", tags: ["3D reactivo", "Oscuro"] },
-    { id: "event-horizon", nombre: "Event Horizon", desc: "Anillos concéntricos de neón con humo que respira con los graves.", cat: "Portal", tags: ["Neón", "Oscuro"] },
-    { id: "wave-grid", nombre: "Wave Grid", desc: "Llanura de rejilla de neón que ondula bajo un cielo oscuro.", cat: "Synthwave", tags: ["Neón", "Geométrico"] },
-    { id: "glass-silk", nombre: "Glass Silk", desc: "Cintas de cristal líquido que fluyen sobre negro.", cat: "Líquido", tags: ["Calma", "Oscuro"] },
-    { id: "glass-orbit", nombre: "Glass Orbit", desc: "Esfera de cristal con órbitas que crecen con los graves y se encogen con los agudos.", cat: "Órbita", tags: ["Neón", "Oscuro"] },
-    { id: "neon-horizon", nombre: "Neon Horizon", desc: "Barras de ecualizador de neón sobre un suelo de cuadrícula en perspectiva.", cat: "Resonancia", tags: ["Neón", "Geométrico"] },
-    { id: "silver-flow", nombre: "Silver Flow", desc: "Costillas de plata satinada que fluyen en diagonal y se pliegan en ondas.", cat: "Cinética", tags: ["Calma", "Líquido"] },
-    { id: "wallpaper-1", nombre: "Wallpaper 1", desc: "Esfera de miles de pinchos que crecen con los graves sobre negro puro.", cat: "Esculturas", tags: ["Geométrico", "Oscuro"] },
-    { id: "wallpaper-2", nombre: "Wallpaper 2", desc: "Paisaje de cubos con vetas de color y destellos blancos; la cámara avanza despacio.", cat: "Esculturas", tags: ["Geométrico", "Calma"] },
-    { id: "mirror-dome", nombre: "Mirror Dome", desc: "Esfera de bloques extruidos que suben y brillan con ondas de anillos.", cat: "Esculturas", tags: ["Geométrico", "Neón", "Oscuro"] },
-    { id: "hyperspace-tunnel", nombre: "Hyperspace Tunnel", desc: "Líneas de luz que vuelan desde un punto de fuga con estela y resplandor central.", cat: "Cinética", tags: ["Neón", "Oscuro"] },
-    { id: "ink-water", nombre: "Ink Water", desc: "Tinta que florece bajo el agua en volutas lentas y manchas que nacen con cada golpe.", cat: "Líquido", tags: ["Calma", "Oscuro"] },
-    { id: "glyph-rain", nombre: "Glyph Rain", desc: "Columnas de glifos abstractos que caen con un líder brillante y ráfagas con cada golpe.", cat: "Cinética", tags: ["Neón", "Geométrico", "Oscuro"] },
-    { id: "ink-blob", nombre: "Ink Blob", desc: "Gota de tinta brillante con pinchos que crecen y se retuercen con el sonido.", cat: "Líquido", tags: ["Líquido", "Oscuro"] },
-    { id: "violet-lines", nombre: "Violet Lines", desc: "Líneas de neón lisas en silencio que se levantan en colinas suaves con la música.", cat: "Resonancia", tags: ["Neón", "Calma", "Oscuro"] },
-  ];
+    { id: "ondas", nombre: "Ondas", cat: "resonance", tags: ["neon"] },
+    { id: "tunel", nombre: "Túnel", cat: "kinetic", tags: ["geometric"] },
+    { id: "rejilla", nombre: "Rejilla", cat: "terrain", tags: ["geometric", "neon"] },
+    { id: "shatter-wave", nombre: "Shatter Wave", cat: "obsidian", tags: ["reactive3d", "dark"] },
+    { id: "event-horizon", nombre: "Event Horizon", cat: "portal", tags: ["neon", "dark"] },
+    { id: "wave-grid", nombre: "Wave Grid", cat: "synthwave", tags: ["neon", "geometric"] },
+    { id: "glass-silk", nombre: "Glass Silk", cat: "liquid", tags: ["calm", "dark"] },
+    { id: "glass-orbit", nombre: "Glass Orbit", cat: "orbit", tags: ["neon", "dark"] },
+    { id: "neon-horizon", nombre: "Neon Horizon", cat: "resonance", tags: ["neon", "geometric"] },
+    { id: "silver-flow", nombre: "Silver Flow", cat: "kinetic", tags: ["calm", "liquid"] },
+    { id: "wallpaper-1", nombre: "Wallpaper 1", cat: "sculptures", tags: ["geometric", "dark"] },
+    { id: "wallpaper-2", nombre: "Wallpaper 2", cat: "sculptures", tags: ["geometric", "calm"] },
+    { id: "mirror-dome", nombre: "Mirror Dome", cat: "sculptures", tags: ["geometric", "neon", "dark"] },
+    { id: "hyperspace-tunnel", nombre: "Hyperspace Tunnel", cat: "kinetic", tags: ["neon", "dark"] },
+    { id: "ink-water", nombre: "Ink Water", cat: "liquid", tags: ["calm", "dark"] },
+    { id: "glyph-rain", nombre: "Glyph Rain", cat: "kinetic", tags: ["neon", "geometric", "dark"] },
+    { id: "ink-blob", nombre: "Ink Blob", cat: "liquid", tags: ["liquid", "dark"] },
+    { id: "violet-lines", nombre: "Violet Lines", cat: "resonance", tags: ["neon", "calm", "dark"] },
+  ].map((e) => ({ ...e, nombre: T.nombre[e.id] || e.nombre, desc: T.desc[e.id] }));
 
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   // "Glass Orbit" -> "Glass <em>Orbit</em>" (segunda palabra en el acento)
@@ -55,29 +307,29 @@
       <article class="card" id="escena-${e.id}" data-reveal>
         <header class="card-top">
           <span class="num">${String(i + 1).padStart(2, "0")}</span>
-          <span class="hud">${esc(e.cat)}</span>
+          <span class="hud">${esc(T.cat[e.cat])}</span>
         </header>
         <div class="card-media">
-          <img src="img/escenas/${e.id}.jpg" alt="Escena ${esc(e.nombre)} de Bassline" loading="lazy" width="320" height="180">
+          <img src="${RAIZ}img/escenas/${e.id}.jpg" alt="${esc(T.alt.replace("{n}", e.nombre))}" loading="lazy" width="320" height="180">
           <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="card-body">
           <h3>${dosTonos(e.nombre)}</h3>
           <p>${esc(e.desc)}</p>
           <ul class="pills">
-            <li class="pill is-cat">Reactiva</li>
-            ${e.tags.map((t) => `<li class="pill">${esc(t)}</li>`).join("")}
+            <li class="pill is-cat">${esc(T.reactiva)}</li>
+            ${e.tags.map((t) => `<li class="pill">${esc(T.tag[t])}</li>`).join("")}
           </ul>
         </div>
       </article>`).join("") +
     `<div class="card-next" data-reveal>
-        <p class="hud accent-hud">Próximamente</p>
-        <h3>Más escenas en camino.</h3>
-        <p>Cada escena es un shader que corre en tu gráfica. Estamos preparando más y cada una llega como actualización.</p>
-        <button type="button" class="btn btn-primary" data-download="windows">
+        <p class="hud accent-hud">${esc(T.pronto)}</p>
+        <h3>${esc(T.masTitulo)}</h3>
+        <p>${esc(T.masTexto)}</p>
+        <a class="btn btn-primary" href="descargar.html">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-          Descargar Bassline
-        </button>
+          ${esc(T.descargarBassline)}
+        </a>
       </div>`;
 
   // En las subpaginas las escenas del pie apuntan a la portada
@@ -85,6 +337,8 @@
   const pieEscenas = document.querySelector(".foot-scenes");
   if (pieEscenas) pieEscenas.innerHTML = ESCENAS
     .map((e) => `<li><a href="${base}#escena-${e.id}">${esc(e.nombre)}</a></li>`).join("");
+
+  aplicarSistema();
 
   /* ---------------------------------------------------------------
      2. Scroll suave
@@ -277,7 +531,7 @@
     a.className = "ct";
     a.href = "#" + sec.id;
     a.textContent = sec.dataset.title;
-    a.setAttribute("aria-label", "Ir a " + sec.dataset.title);
+    a.setAttribute("aria-label", T.irA + " " + sec.dataset.title);
     a.style.opacity = "0";
     capa.appendChild(a);
 
