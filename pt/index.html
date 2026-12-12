@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="pt" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bassline · Papéis de parede que pulsam com a sua música</title>
+  <meta name="description" content="O Bassline transforma a sua área de trabalho em um visualizador: papéis de parede animados que reagem aos graves, médios e agudos de tudo o que toca no seu PC. Feito em Rust, renderizado na GPU.">
+  <meta name="theme-color" content="#131321">
+  <link rel="icon" type="image/png" href="../img/favicon.png">
+  <script src="../js/idioma.js"></script>
+  <link rel="preload" href="../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#escenas">Pular para o conteúdo</a>
+
+  <!-- NAV -->
+  <header class="nav">
+    <a class="nav-logo" href="#inicio" aria-label="Bassline, início">
+      <img src="../img/bassline-icon.svg" alt="" width="26" height="26">
+    </a>
+    <nav class="nav-links" aria-label="Seções">
+      <a href="#inicio" class="is-current">Início</a>
+      <a href="#escenas">Cenas</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="rendimiento.html">Desempenho</a>
+      <a href="proceso.html">Processo</a>
+      <a href="privacidad.html">Privacidade</a>
+    </nav>
+    <div class="nav-end">
+      <details class="lang">
+        <summary aria-label="Idioma"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M1.8 8h12.4M8 1.8c2 2 2 10.4 0 12.4M8 1.8c-2 2-2 10.4 0 12.4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="lang-code">PT</span></summary>
+        <ul translate="no">
+          <li><a data-lang="es" href="../index.html" hreflang="es" lang="es">Español</a></li>
+          <li><a data-lang="en" href="../en/index.html" hreflang="en" lang="en">English</a></li>
+          <li><a data-lang="fr" href="../fr/index.html" hreflang="fr" lang="fr">Français</a></li>
+          <li><a data-lang="de" href="../de/index.html" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a data-lang="pt" href="../pt/index.html" hreflang="pt" lang="pt" aria-current="true">Português</a></li>
+          <li><a data-lang="it" href="../it/index.html" hreflang="it" lang="it">Italiano</a></li>
+        </ul>
+      </details>
+      <span class="nav-version">v0.0.1</span>
+      <a class="nav-cta" href="descargar.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg> Baixar</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section id="inicio" class="hero" data-choreo data-title="Bassline">
+      <canvas class="hero-gl" aria-hidden="true"></canvas>
+      <div class="hero-float" aria-hidden="true">
+        <img class="float f1" src="../img/escenas/glass-orbit.jpg" alt="">
+        <img class="float f2" src="../img/escenas/neon-horizon.jpg" alt="">
+        <img class="float f3" src="../img/escenas/event-horizon.jpg" alt="">
+        <img class="float f4" src="../img/escenas/silver-flow.jpg" alt="">
+      </div>
+
+      <div class="hero-inner">
+        <h1 class="wordmark-slot"><span class="wordmark">Bassline</span></h1>
+        <p class="hero-claim" data-reveal>A sua música, <span class="serif">na sua área de trabalho.</span></p>
+        <p class="hero-lead" data-reveal>Papéis de parede animados que pulsam com tudo o que toca no seu PC. Spotify, YouTube, um jogo: se faz som, se mexe.</p>
+
+        <div class="cta-row" data-reveal>
+          <a class="btn btn-primary" href="descargar.html" data-dl-auto>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span data-dl-label>Baixar para Windows</span>
+          </a>
+          <a class="btn btn-ghost" href="#escenas"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg> Ver as cenas</a>
+        </div>
+        <p class="hud hero-meta" data-reveal data-dl-meta>Windows 10 y 11 · Instalador MSI (64-bit) · v0.0.1</p>
+        <p class="hero-sub" data-reveal><a href="#descargar">Todos os downloads</a> (macOS e Linux)</p>
+
+        <ul class="hero-badges hud" data-reveal>
+          <li><span class="dot"></span>Feito em Rust</li>
+          <li>Renderização na GPU</li>
+          <li>Graves · médios · agudos</li>
+          <li>Spotify ou qualquer áudio</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 01 ESCENAS -->
+    <section id="escenas" class="sec" data-choreo data-title="Cenas">
+      <div class="sec-bar hud"><span>01 / Cenas</span><span class="sec-bar-r">Dezessete cenas · Shaders WGSL · Em tempo real</span></div>
+      <div class="sec-pad split">
+        <div class="split-text">
+          <h2 class="h2" data-reveal>Dezessete cenas.<br>Um só <span class="accent">ritmo</span>.</h2>
+          <p class="lead" data-reveal>Ondas, túneis, vidro líquido, esculturas de blocos, tinta debaixo d’água, chuva de glifos e saltos para o hiperespaço. Cada cena é um shader desenhado pela sua placa de vídeo que escuta a música em tempo real: o bumbo empurra, os graves respiram, os agudos brilham.</p>
+          <div class="cta-row cta-left" data-reveal>
+            <a class="btn btn-primary" href="descargar.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg> Baixar o Bassline</a>
+            <a class="btn btn-ghost" href="#galeria">Ver a galeria</a>
+          </div>
+          <p class="hud muted-hud" data-reveal>Windows · Instalador MSI (64 bits)</p>
+          <p class="note" data-reveal><strong>Escolha a sua cor:</strong> todas as cenas usam o destaque que você quiser. Aqui você as vê no turquesa da casa.</p>
+        </div>
+
+        <nav class="mosaic" aria-label="Cenas" data-reveal>
+          <a href="#escena-ondas"><img src="../img/escenas/ondas.jpg" alt=""><span>Waves</span></a>
+          <a href="#escena-tunel"><img src="../img/escenas/tunel.jpg" alt=""><span>Tunnel</span></a>
+          <a href="#escena-rejilla"><img src="../img/escenas/rejilla.jpg" alt=""><span>Grid</span></a>
+          <a href="#escena-event-horizon"><img src="../img/escenas/event-horizon.jpg" alt=""><span>Event Horizon</span></a>
+          <a href="#escena-wave-grid"><img src="../img/escenas/wave-grid.jpg" alt=""><span>Wave Grid</span></a>
+          <a href="#escena-glass-silk"><img src="../img/escenas/glass-silk.jpg" alt=""><span>Glass Silk</span></a>
+          <a href="#escena-glass-orbit"><img src="../img/escenas/glass-orbit.jpg" alt=""><span>Glass Orbit</span></a>
+          <a href="#escena-neon-horizon"><img src="../img/escenas/neon-horizon.jpg" alt=""><span>Neon Horizon</span></a>
+          <a href="#escena-silver-flow"><img src="../img/escenas/silver-flow.jpg" alt=""><span>Silver Flow</span></a>
+          <a href="#escena-wallpaper-1"><img src="../img/escenas/wallpaper-1.jpg" alt=""><span>Spectrum World</span></a>
+          <a href="#escena-wallpaper-2"><img src="../img/escenas/wallpaper-2.jpg" alt=""><span>Glitter Tide</span></a>
+          <a href="#escena-mirror-dome"><img src="../img/escenas/mirror-dome.jpg" alt=""><span>Mirror Dome</span></a>
+          <a href="#escena-hyperspace-tunnel"><img src="../img/escenas/hyperspace-tunnel.jpg" alt=""><span>Hyperspace</span></a>
+          <a href="#escena-ink-water"><img src="../img/escenas/ink-water.jpg" alt=""><span>Ink Water</span></a>
+          <a href="#escena-glyph-rain"><img src="../img/escenas/glyph-rain.jpg" alt=""><span>Glyph Rain</span></a>
+          <a href="#escena-ink-blob"><img src="../img/escenas/ink-blob.jpg" alt=""><span>Ink Blob</span></a>
+          <a href="#escena-violet-lines"><img src="../img/escenas/violet-lines.jpg" alt=""><span>Sound Lines</span></a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 02 GALERIA -->
+    <section id="galeria" class="sec" data-choreo data-title="Galeria">
+      <div class="sec-bar hud"><span>02 / A galeria</span><span class="sec-bar-r">Escolha uma cena</span></div>
+      <div class="grid cards">
+        <!-- Las tarjetas se generan desde js/main.js (ESCENAS) para no repetir marcado -->
+      </div>
+    </section>
+
+    <!-- 03 COMO FUNCIONA -->
+    <section id="como-funciona" class="sec" data-choreo data-title="Como funciona">
+      <div class="sec-bar hud"><span>03 / Como funciona</span><span class="sec-bar-r">Três passos · Zero configuração</span></div>
+      <div class="sec-pad">
+        <h2 class="h2" data-reveal>Você coloca música.<br>A área de trabalho <span class="serif">dança.</span></h2>
+        <p class="lead" data-reveal>O Bassline escuta a saída de áudio do seu PC e separa graves, médios e agudos. Não precisa conectar nada nem configurar dispositivos.</p>
+      </div>
+      <ol class="grid steps">
+        <li class="cell" data-reveal>
+          <div class="cell-top"><span class="cell-icon"><svg viewBox="0 0 20 20"><path d="M10 3v9m0 0L6 8m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="hud faint">01</span></div>
+          <h3>Instale</h3>
+          <p>Um instalador MSI e um único executável. Abre em segundos e fica na bandeja do sistema.</p>
+        </li>
+        <li class="cell" data-reveal>
+          <div class="cell-top"><span class="cell-icon"><svg viewBox="0 0 20 20"><path d="M8 15V4l9-2v11M8 15a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm9-2a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span><span class="hud faint">02</span></div>
+          <h3>Coloque música</h3>
+          <p>Spotify, YouTube, uma live, um jogo. O que tocar no seu PC funciona.</p>
+        </li>
+        <li class="cell" data-reveal>
+          <div class="cell-top"><span class="cell-icon"><svg viewBox="0 0 20 20"><path d="M2 10h2l2-5 3 10 3-8 2 3h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><span class="hud faint">03</span></div>
+          <h3>A sua área de trabalho ganha vida</h3>
+          <p>O fundo pulsa, gira e ondula no ritmo, atrás das suas janelas e em várias telas.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 04 RENDIMIENTO -->
+    <section id="rendimiento" class="sec" data-choreo data-title="Desempenho">
+      <div class="sec-bar hud"><span>04 / Desempenho</span><span class="sec-bar-r">Medido no Windows · Build release</span></div>
+      <div class="sec-pad">
+        <h2 class="h2" data-reveal>Leve de <span class="accent">verdade</span>.</h2>
+        <p class="lead" data-reveal>Jogue, trabalhe ou edite sem perceber que ele está ali. Reduzimos a memória a quase um décimo, e todo o desenho acontece na placa de vídeo.</p>
+      </div>
+      <div class="grid perf">
+        <div class="cell stat" data-reveal>
+          <span class="hud faint">Memória</span>
+          <p class="stat-num"><span data-count="70">70</span><small>MB</small></p>
+          <p>De RAM com um papel de parede animado rodando.</p>
+        </div>
+        <div class="cell stat" data-reveal>
+          <span class="hud faint">Processador</span>
+          <p class="stat-num">1,5<small>% CPU</small></p>
+          <p>Enquanto a música toca. O resto do trabalho fica com a placa de vídeo.</p>
+        </div>
+        <div class="cell stat" data-reveal>
+          <span class="hud faint">Desde a primeira versão</span>
+          <p class="stat-num">−<span data-count="89">89</span><small>%</small></p>
+          <p>De 657 MB para 70 MB de memória.</p>
+        </div>
+        <div class="cell stat" data-reveal>
+          <span class="hud faint">Executável</span>
+          <p class="stat-num"><span data-count="1">1</span><small>.exe</small></p>
+          <p>Painel e fundo em um único binário. Sem Electron nem navegador por trás.</p>
+        </div>
+        <div class="cell chart" data-reveal>
+          <span class="hud faint">Memória com o painel oculto + fundo (MB)</span>
+          <ul class="bars">
+            <li style="--v:657"><span class="hud">Início</span><i></i><b>657</b></li>
+            <li style="--v:320"><span class="hud">Fase 1</span><i></i><b>320</b></li>
+            <li style="--v:320"><span class="hud">Fase 2</span><i></i><b>320</b></li>
+            <li style="--v:157"><span class="hud">Fase 3</span><i></i><b>157</b></li>
+            <li style="--v:70" class="is-now"><span class="hud">Agora</span><i></i><b>70</b></li>
+          </ul>
+          <a class="btn btn-ghost perf-more" href="rendimiento.html">Ver o desempenho em detalhe <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 PRINCIPIOS -->
+    <section id="principios" class="sec" data-choreo data-title="Princípios">
+      <div class="sec-bar hud"><span>05 / Princípios</span><span class="sec-bar-r">Em todas as cenas</span></div>
+      <div class="sec-pad">
+        <h2 class="h2" data-reveal>Feito com <span class="accent">cuidado</span>.</h2>
+        <p class="lead" data-reveal>O Bassline é escrito do zero em Rust e segue as mesmas regras em todas as cenas.</p>
+      </div>
+      <ul class="grid principles">
+        <li class="cell" data-reveal>
+          <div class="cell-top"><span class="cell-icon"><svg viewBox="0 0 20 20"><path d="M3 14V9m3.5 5V5m3.5 9V8m3.5 6V3M17 14v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="hud faint">01</span></div>
+          <h3>Reativo de verdade</h3>
+          <p>Uma análise FFT em tempo real separa graves, médios e agudos. Cada cena decide o que cada banda move.</p>
+        </li>
+        <li class="cell" data-reveal>
+          <div class="cell-top"><span class="cell-icon"><svg viewBox="0 0 20 20"><path d="m7 6-4 4 4 4m6-8 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="hud faint">02</span></div>
+          <h3>Nativo, não empacotado</h3>
+          <p>Rust e wgpu compilados em um app de desktop de verdade. Sem web views nem runtimes pesados.</p>
+        </li>
+        <li class="cell" data-reveal>
+          <div class="cell-top"><span class="cell-icon"><svg viewBox="0 0 20 20"><path d="M3 8v4h3l4 3V5L6 8H3Zm11-1a4 4 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><span class="hud faint">03</span></div>
+          <h3>Qualquer áudio</h3>
+          <p>Escuta a saída do seu PC, não um app específico. E mostra o que está tocando.</p>
+        </li>
+        <li class="cell" data-reveal>
+          <div class="cell-top"><span class="cell-icon"><svg viewBox="0 0 20 20"><path d="M2 4h9v7H2zM13 6h5v7h-5zM5 14h3m7 2h0" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span><span class="hud faint">04</span></div>
+          <h3>Várias telas</h3>
+          <p>O mesmo fundo em todas as telas, ou um diferente em cada uma, atrás dos ícones e das suas janelas.</p>
+        </li>
+        <li class="cell" data-reveal>
+          <div class="cell-top"><span class="cell-icon"><svg viewBox="0 0 20 20"><path d="M2 15h16M5 15V9h10v6M8 6h4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="hud faint">05</span></div>
+          <h3>Mora na bandeja</h3>
+          <p>Inicia com o Windows se você quiser e fica na bandeja do sistema, sem atrapalhar.</p>
+        </li>
+        <li class="cell" data-reveal>
+          <div class="cell-top"><span class="cell-icon"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 3a7 7 0 0 0 0 14Z" fill="currentColor"/></svg></span><span class="hud faint">06</span></div>
+          <h3>A sua cor</h3>
+          <p>Mude o destaque das cenas e ajuste a qualidade e os FPS ao seu computador.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 06 DESCARGAR -->
+    <section id="descargar" class="sec final" data-choreo data-title="Baixar">
+      <div class="final-inner">
+        <p class="hud accent-hud" data-reveal>Bassline · v0.0.1</p>
+        <h2 class="h-final" data-reveal>Coloque música.<br><span class="serif">A sua área de trabalho faz o resto.</span></h2>
+        <div class="dl-grid" data-reveal>
+          <a class="dl" href="descargar.html#windows" data-dl-os="windows">
+            <span class="hud">Windows 10 e 11</span>
+            <strong>Baixar para Windows</strong>
+            <span class="hud faint">Instalador MSI · 64 bits</span>
+          </a>
+          <a class="dl" href="descargar.html#macos" data-dl-os="macos">
+            <span class="hud">macOS</span>
+            <strong>Baixar para Mac</strong>
+            <span class="hud faint">Apple Silicon e Intel</span>
+          </a>
+          <a class="dl" href="descargar.html#linux" data-dl-os="linux">
+            <span class="hud">Linux</span>
+            <strong>Baixar para Linux</strong>
+            <span class="hud faint">X11 e Wayland</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-cols">
+      <div class="foot-brand">
+        <img src="../img/bassline-icon.svg" alt="" width="32" height="32">
+        <p>Papéis de parede animados que pulsam com a sua música. Feito em Rust, renderizado na GPU.</p>
+      </div>
+      <div>
+        <p class="hud faint">Bassline</p>
+        <ul><li><a href="#escenas">Cenas</a></li><li><a href="#como-funciona">Como funciona</a></li><li><a href="#rendimiento">Desempenho</a></li><li><a href="#principios">Princípios</a></li><li><a href="descargar.html">Baixar</a></li></ul>
+      </div>
+      <div>
+        <p class="hud faint">Projeto</p>
+        <ul><li><a href="rendimiento.html">Desempenho em detalhe</a></li><li><a href="proceso.html">O processo</a></li><li><a href="privacidad.html">Privacidade</a></li><li><a href="privacidad.html#terminos">Termos de uso</a></li></ul>
+      </div>
+      <div>
+        <p class="hud faint">Cenas</p>
+        <ul class="foot-scenes"></ul>
+      </div>
+    </div>
+    <div class="foot-bar hud"><span>© 2026 Bassline</span><span>Feito em Rust · wgpu</span></div>
+  </footer>
+
+  <!-- Capas fijas: titulos de seccion y regla de scroll (las rellena main.js) -->
+  <div class="choreo-veil" aria-hidden="true"></div>
+  <div class="choreo" aria-label="Seções"></div>
+  <div class="ruler" role="scrollbar" aria-controls="main" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Posição na página">
+    <div class="ruler-ticks" aria-hidden="true"></div>
+    <div class="ruler-now" aria-hidden="true"><span class="hud">0</span></div>
+    <div class="ruler-hover" aria-hidden="true"><span class="hud">0</span></div>
+  </div>
+
+  <script src="../js/vendor/lenis.min.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

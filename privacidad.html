@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacidad y términos · Bassline</title>
+  <meta name="description" content="Bassline no tiene cuentas, ni servidores, ni telemetría. Qué hace con tus datos (casi nada), cómo borrarlo todo y los términos de uso.">
+  <meta name="theme-color" content="#131321">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <script src="js/idioma.js"></script>
+  <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#la-app">Saltar al contenido</a>
+
+  <header class="nav">
+    <a class="nav-logo" href="index.html" aria-label="Bassline, inicio">
+      <img src="img/bassline-icon.svg" alt="" width="26" height="26">
+    </a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="index.html">Inicio</a>
+      <a href="index.html#escenas">Escenas</a>
+      <a href="index.html#como-funciona">Cómo funciona</a>
+      <a href="rendimiento.html">Rendimiento</a>
+      <a href="proceso.html">Proceso</a>
+      <a href="privacidad.html" class="is-current" aria-current="page">Privacidad</a>
+    </nav>
+    <div class="nav-end">
+      <details class="lang">
+        <summary aria-label="Idioma"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M1.8 8h12.4M8 1.8c2 2 2 10.4 0 12.4M8 1.8c-2 2-2 10.4 0 12.4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="lang-code">ES</span></summary>
+        <ul translate="no">
+          <li><a aria-current="true" data-lang="es" href="privacidad.html" hreflang="es" lang="es">Español</a></li>
+          <li><a data-lang="en" href="en/privacidad.html" hreflang="en" lang="en">English</a></li>
+          <li><a data-lang="fr" href="fr/privacidad.html" hreflang="fr" lang="fr">Français</a></li>
+          <li><a data-lang="de" href="de/privacidad.html" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a data-lang="pt" href="pt/privacidad.html" hreflang="pt" lang="pt">Português</a></li>
+          <li><a data-lang="it" href="it/privacidad.html" hreflang="it" lang="it">Italiano</a></li>
+        </ul>
+      </details>
+      <span class="nav-version">v0.0.1</span>
+      <a class="nav-cta" href="descargar.html">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        Descargar
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- CABECERA -->
+    <section id="privacidad" class="page-hero" data-choreo data-title="Privacidad">
+      <div class="sec-bar hud"><span>Privacidad y términos</span><span class="sec-bar-r">Sin letra pequeña</span></div>
+      <div class="sec-pad">
+        <h1 class="h1" data-reveal>Tu música es <span class="serif">tuya.</span> Tus datos, también.</h1>
+        <p class="lead" data-reveal>Resumen: Bassline no tiene cuentas, ni servidores, ni telemetría. No envía tus datos a internet: lo único que hace es preguntar a GitHub si hay una versión nueva. Abajo te contamos el detalle, y todo lo puedes comprobar tú.</p>
+        <p class="hud page-meta" data-reveal>Última actualización · 6 dic 2026 · Versión de la app 0.0.1</p>
+      </div>
+      <div class="grid facts">
+        <div class="cell" data-reveal>
+          <span class="hud faint">Cuentas</span>
+          <p class="fact-num">0</p>
+          <p>Ni registro, ni email, ni contraseña. Instalas y listo.</p>
+        </div>
+        <div class="cell" data-reveal>
+          <span class="hud faint">Servidores</span>
+          <p class="fact-num">0</p>
+          <p>Bassline no tiene servidores propios. Solo pregunta a GitHub si hay actualizaciones, y funciona igual sin conexión.</p>
+        </div>
+        <div class="cell" data-reveal>
+          <span class="hud faint">Telemetría</span>
+          <p class="fact-num">0</p>
+          <p>Sin analítica, sin anuncios y sin informes de errores automáticos.</p>
+        </div>
+        <div class="cell" data-reveal>
+          <span class="hud faint">Lo que se guarda</span>
+          <p class="fact-num">1<small>archivo</small></p>
+          <p>Tus ajustes, en un archivo de texto en tu equipo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 LA APP -->
+    <section id="la-app" class="sec" data-choreo data-title="La app">
+      <div class="sec-bar hud"><span>01 / La app</span><span class="sec-bar-r">Qué hace Bassline con tus datos</span></div>
+      <div class="legal">
+        <div class="legal-aside"><p class="hud">Todo ocurre en tu equipo</p></div>
+        <div>
+          <h2 data-reveal>Lo que pasa en tu PC, se queda en tu PC.</h2>
+
+          <h3>El audio</h3>
+          <p>Para que el fondo se mueva, Bassline escucha la salida de audio de tu equipo y la analiza en memoria para medir graves, medios y agudos. <strong>No graba, no guarda y no envía audio.</strong> Cada trocito de sonido se descarta en cuanto se ha medido.</p>
+
+          <h3>Lo que está sonando</h3>
+          <p>En Windows, la app puede mostrarte el título y el artista de lo que estás escuchando. Los lee del control multimedia del propio sistema (el mismo que usa el panel de volumen) solo para enseñártelos en pantalla. <strong>No se guardan</strong> en ningún sitio.</p>
+
+          <h3>Tus ajustes</h3>
+          <p>Es lo único que Bassline escribe en disco: un archivo de texto llamado <code>config.json</code> con tus preferencias. Puedes abrirlo, editarlo o borrarlo cuando quieras; la app lo vuelve a crear con los valores por defecto. Lo único más que guarda es el instalador de una versión nueva cuando lo descarga, en <code>%TEMP%\Bassline-update</code>, que también puedes borrar cuando quieras.</p>
+          <div class="paths">
+            <div><span class="hud">Windows</span><code>%APPDATA%\Bassline\config.json</code></div>
+            <div><span class="hud">macOS</span><code>~/Library/Application Support/Bassline/config.json</code></div>
+            <div><span class="hud">Linux</span><code>~/.config/Bassline/config.json</code></div>
+          </div>
+          <p>Contiene la escena elegida, tus favoritas, el color, el brillo, la velocidad, la sensibilidad, el límite de FPS, la calidad, el idioma y las opciones de pausa, batería, bandeja y monitores. Nada más: ni nombres, ni canciones, ni historial.</p>
+
+          <h3>Conexiones</h3>
+          <p>La única conexión a internet es la <strong>comprobación de actualizaciones</strong>. Al abrir el panel, Bassline pregunta a GitHub (<code>api.github.com</code>) cuál es la última versión publicada. Si hay una más nueva, baja su instalador desde los servidores de descarga de GitHub a la carpeta temporal y comprueba que no llegó dañado. <strong>Nunca lo instala sin que pulses “Actualizar ahora”.</strong> En esa consulta no va ningún dato tuyo: ni ajustes, ni audio, ni lo que estás escuchando. Como en cualquier conexión, GitHub ve tu dirección IP.</p>
+          <p>Aparte de eso, usa dos puertos <strong>locales</strong>, <code>127.0.0.1:47615</code> y <code>127.0.0.1:47616</code>, para que la bandeja y el panel se hablen entre sí y la app no se abra dos veces. <code>127.0.0.1</code> es tu propio equipo: esos mensajes no salen de él.</p>
+
+          <h3>Arranque con el sistema</h3>
+          <p>Si activas “Arrancar con el sistema”, Bassline se añade a la lista de programas de inicio. Si lo desactivas, se quita. Lo decides tú y viene desactivado hasta que lo toques.</p>
+
+          <div class="callout" data-reveal>
+            <p><strong>Compruébalo tú:</strong> desconecta internet y usa Bassline. Funciona exactamente igual: solo te quedas sin el aviso de versiones nuevas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 LA WEB -->
+    <section id="la-web" class="sec" data-choreo data-title="La web">
+      <div class="sec-bar hud"><span>02 / La web</span><span class="sec-bar-r">Esta página</span></div>
+      <div class="legal">
+        <div class="legal-aside"><p class="hud">Sin cookies ni formularios</p></div>
+        <div>
+          <h2 data-reveal>La web tampoco te sigue.</h2>
+          <ul>
+            <li><strong>Sin cookies</strong> y sin almacenamiento en tu navegador.</li>
+            <li><strong>Sin analítica</strong>: no contamos visitas ni medimos lo que haces aquí. Lo único que contamos es cuántas veces se pulsa «Descargar» (más abajo).</li>
+            <li><strong>Sin formularios</strong>: no te pedimos nombre ni email para descargar.</li>
+            <li><strong>Sin terceros</strong>: ni Google Fonts, ni CDNs, ni píxeles de redes sociales.</li>
+          </ul>
+          <h3>Todo sale de aquí</h3>
+          <p>Las tipografías, los scripts y las imágenes se sirven desde este mismo dominio. Al abrir la web, tu navegador no hace ninguna petición a Google ni a ningún otro servicio externo.</p>
+          <p>Como cualquier servidor web, el que aloja esta página puede anotar tu dirección IP y tu navegador en sus registros técnicos, que sirven para que la web funcione y se pueda proteger de ataques. Esta web está alojada en <strong>Vercel</strong> (Vercel Inc., Estados Unidos), que trata esos registros y decide cuánto tiempo los guarda según su <a href="https://vercel.com/legal/privacy-policy" rel="noopener">política de privacidad</a>.</p>
+          <h3>Contador de descargas</h3>
+          <p>Al pulsar «Descargar», tu navegador pasa un instante por un servidor nuestro, que suma una descarga a un contador y te envía al instalador. Solo guardamos la fecha y el país (que deduce Vercel de tu conexión). No guardamos tu dirección IP ni tu navegador, y la cifra no se vincula a ti. El contador está en <strong>Supabase</strong> (Supabase Inc.), que lo trata según su <a href="https://supabase.com/privacy" rel="noopener">política de privacidad</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 BORRARLO TODO -->
+    <section id="borrar" class="sec" data-choreo data-title="Borrarlo todo">
+      <div class="sec-bar hud"><span>03 / Borrarlo todo</span><span class="sec-bar-r">Dos pasos</span></div>
+      <div class="legal">
+        <div class="legal-aside"><p class="hud">Sin rastro</p></div>
+        <div>
+          <h2 data-reveal>Irse es tan fácil como llegar.</h2>
+          <h3>1. Desinstala la app</h3>
+          <p>Si tenías activado “Arrancar con el sistema”, desactívalo antes en los ajustes de Bassline. Después, en Windows: <strong>Configuración → Aplicaciones → Aplicaciones instaladas → Bassline → Desinstalar</strong>.</p>
+          <h3>2. Borra tus ajustes (opcional)</h3>
+          <p>Elimina la carpeta <code>Bassline</code> de la ruta que corresponda a tu sistema (la tienes arriba, en “Tus ajustes”). También puedes abrirla desde la propia app: <strong>Acerca de → Abrir carpeta de ajustes</strong>. Si alguna vez se descargó una actualización, borra también <code>%TEMP%\Bassline-update</code>.</p>
+          <p>Y ya está. No queda nada tuyo en ningún servidor, porque no lo hay.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 TERMINOS -->
+    <section id="terminos" class="sec" data-choreo data-title="Términos">
+      <div class="sec-bar hud"><span>04 / Términos de uso</span><span class="sec-bar-r">Versión corta y clara</span></div>
+      <div class="legal">
+        <div class="legal-aside"><p class="hud">Al descargar o usar Bassline, aceptas esto</p></div>
+        <div>
+          <h2 data-reveal>Términos de uso.</h2>
+
+          <h3>1. Qué es Bassline</h3>
+          <p>Un programa que se ejecuta en tu equipo y dibuja fondos de pantalla animados que reaccionan al audio que suena en él.</p>
+
+          <h3>2. Licencia</h3>
+          <p>Bassline es gratuito y se usa a título personal, en tus propios equipos. El código no es abierto: no puedes copiarlo, modificarlo ni redistribuirlo. Se ofrece sin garantías.</p>
+
+          <h3>3. Uso correcto</h3>
+          <p>No uses Bassline para nada ilegal, no lo distribuyas modificado haciéndolo pasar por la versión oficial y no intentes saltarte sus protecciones para perjudicar a otras personas.</p>
+
+          <h3>4. La música es de quien es</h3>
+          <p>Bassline no reproduce, descarga ni distribuye música: solo analiza la que tú ya estás escuchando con otras aplicaciones. Los derechos de esa música son de sus titulares y su uso es cosa tuya y de esos servicios.</p>
+
+          <h3>5. Tal cual</h3>
+          <p>Bassline está en desarrollo y se ofrece “tal cual”: hacemos lo posible para que funcione bien, pero puede tener errores. Usa tu tarjeta gráfica de forma continua; puedes limitar los FPS o bajar la calidad en los ajustes.</p>
+
+          <h3>6. Responsabilidad</h3>
+          <p>En la medida en que lo permita la ley, no respondemos de daños indirectos derivados del uso del programa. Nada de esto limita los derechos que te reconoce la ley como consumidor.</p>
+
+          <h3>7. Cambios</h3>
+          <p>Si cambiamos estos términos o esta política, actualizaremos la fecha de arriba. Si el cambio es importante, lo avisaremos en esta web.</p>
+
+          <h3>8. Ley aplicable</h3>
+          <p>Estos términos se rigen por la legislación española.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 CONTACTO -->
+    <section id="contacto" class="sec" data-choreo data-title="Contacto">
+      <div class="sec-bar hud"><span>05 / Contacto</span><span class="sec-bar-r">Titular</span></div>
+      <div class="legal">
+        <div class="legal-aside"><p class="hud">Para cualquier duda</p></div>
+        <div>
+          <h2 data-reveal>¿Algo no te cuadra?</h2>
+          <p><strong>Titular:</strong> Bassline Corporation.</p>
+          <p><strong>Contacto:</strong> <a href="mailto:bassline.app@gmail.com">bassline.app@gmail.com</a></p>
+          <p>Como la app no recoge datos personales, no hay nada tuyo que podamos consultar, corregir o borrar. Aun así, si tienes cualquier duda sobre privacidad, escríbenos. Y si crees que algo no se ha hecho bien, puedes reclamar ante la <a href="https://www.aepd.es" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-cols">
+      <div class="foot-brand">
+        <img src="img/bassline-icon.svg" alt="" width="32" height="32">
+        <p>Fondos de pantalla animados que laten con tu música. Hecho en Rust, renderizado en GPU.</p>
+      </div>
+      <div>
+        <p class="hud faint">Bassline</p>
+        <ul><li><a href="index.html#escenas">Escenas</a></li><li><a href="index.html#como-funciona">Cómo funciona</a></li><li><a href="index.html#rendimiento">Rendimiento</a></li><li><a href="index.html#principios">Principios</a></li><li><a href="descargar.html">Descargar</a></li></ul>
+      </div>
+      <div>
+        <p class="hud faint">Proyecto</p>
+        <ul><li><a href="rendimiento.html">Rendimiento a fondo</a></li><li><a href="proceso.html">El proceso</a></li><li><a href="privacidad.html">Privacidad</a></li><li><a href="#terminos">Términos de uso</a></li></ul>
+      </div>
+      <div>
+        <p class="hud faint">Escenas</p>
+        <ul class="foot-scenes"></ul>
+      </div>
+    </div>
+    <div class="foot-bar hud"><span>© 2026 Bassline</span><span>Hecho en Rust · wgpu</span></div>
+  </footer>
+
+  <div class="choreo-veil" aria-hidden="true"></div>
+  <div class="choreo" aria-label="Secciones"></div>
+  <div class="ruler" role="scrollbar" aria-controls="main" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Posición en la página">
+    <div class="ruler-ticks" aria-hidden="true"></div>
+    <div class="ruler-now" aria-hidden="true"><span class="hud">0</span></div>
+    <div class="ruler-hover" aria-hidden="true"><span class="hud">0</span></div>
+  </div>
+
+  <script src="js/vendor/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
